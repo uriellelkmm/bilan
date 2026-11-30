@@ -328,6 +328,21 @@
     supprimer: async cle => { ok(await sb.from('cles_mt5').delete().eq('cle', cle)); }
   };
 
+  P.push = {
+    cle: async () => { const r = await sb.rpc('cle_push'); if (r.error) throw apiErr(r.error); return r.data || ''; },
+    enregistrer: async (j, heure, tz) => ok(await sb.from('push_abos').upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, heure, tz }, { onConflict: 'endpoint' })),
+    retirer: async endpoint => { ok(await sb.from('push_abos').delete().eq('endpoint', endpoint)); },
+    mien: async endpoint => (ok(await sb.from('push_abos').select('endpoint,heure,tz').eq('endpoint', endpoint)) || [])[0] || null,
+    test: async () => {
+      const { data } = await sb.auth.getSession(), tok = data && data.session && data.session.access_token;
+      const r = await fetch(C.url + '/functions/v1/rappels', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: C.key, Authorization: 'Bearer ' + tok }, body: JSON.stringify({ test: true }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw { code: r.status === 404 ? 'no_function' : 'unavailable', message: j.error || String(r.status) };
+      return j;
+    }
+  };
+  P.admin.rappels = async () => ok(await sb.rpc('etat_rappels'));
+
   window.claude = { use: async n => { await authReady; return n === 'db' ? db : n === 'user' ? user : n === 'assets' ? assets : null; } };
 
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});

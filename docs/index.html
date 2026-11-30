@@ -264,6 +264,42 @@ dialog.storyv[open]{display:grid}@media(min-width:520px){dialog.storyv{border-ra
 .sv-body p{margin:0;font-size:17px;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere;max-width:40ch}.sv-body p.solo{font:700 24px/1.3 "Space Grotesk",Inter,sans-serif}.sv-body .pstat{width:100%;color:#0b0b0b;background:#b8f5d0}.sv-body .pstat.demo{background:#e2dcff}
 .sv-nav{position:absolute;top:80px;bottom:80px;width:40%;border:0;background:transparent;cursor:pointer;z-index:1}.sv-nav.prev{left:0}.sv-nav.next{right:0}
 .sv-act{display:flex;justify-content:flex-end;gap:8px;padding:10px 14px calc(14px + env(safe-area-inset-bottom));position:relative;z-index:2}.sv-act .btn{background:#fff;color:#000}.sv-act .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+/* plans de trading */
+.pcard{position:relative;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;background:var(--panel);display:grid;gap:10px}
+.pcard.due{border-color:var(--hl);box-shadow:inset 3px 0 0 var(--hl)}
+.pc-open{position:absolute;inset:0;border:0;background:transparent;border-radius:16px;cursor:pointer;z-index:0}.pcard>*:not(.pc-open){position:relative;z-index:1;pointer-events:none}.pcard button:not(.pc-open),.pcard input,.pcard select,.pcard label,.pcard .okko{pointer-events:auto}
+.pc-h{display:flex;justify-content:space-between;gap:10px;align-items:center}.pc-h b{font:700 18px "Space Grotesk",Inter,sans-serif}
+.pc-p{display:grid;gap:6px;font-size:14px;color:var(--ink2)}.pc-p b{color:var(--ink)}.pbar{height:8px;margin:0}
+.pc-t{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--ink2)}.pc-t b{font-size:16px}
+.okko{display:grid;grid-template-columns:1fr 1fr;gap:8px}.okko.big{gap:10px;margin-top:4px}
+.b-ok,.b-ko{min-height:48px;border-radius:14px;border:0;font:700 15px Inter,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px}
+.okko.big .b-ok,.okko.big .b-ko{min-height:60px;font-size:17px}
+.b-ok{background:light-dark(#1d7f4e,#3fbf7f);color:light-dark(#fff,#08160e)}.b-ko{background:light-dark(#c2412d,#f07a63);color:light-dark(#fff,#1d0a06)}
+.b-ok span,.b-ko span{font-size:1.25em}.b-ok:active,.b-ko:active{transform:scale(.98)}
+.pmsg{margin:0;font-weight:600}.pmsg.win{color:light-dark(#1d7f4e,#5fd39a)}.pmsg.loss{color:var(--losstx)}
+.linkbtn{border:0;background:transparent;color:var(--ink2);text-decoration:underline;font:500 14px Inter,sans-serif;padding:6px 0;cursor:pointer;justify-self:start}
+.phero{background:var(--field);color:var(--fieldink);border-radius:20px;padding:20px;margin-top:10px;display:grid;gap:8px}
+.ph-k{font:600 13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;opacity:.8}.phero h2{font-size:26px;margin:0}
+.ph-big{font:700 44px/1 "Space Grotesk",Inter,sans-serif;margin:6px 0 0}.ph-big small{font-size:20px;font-weight:600;opacity:.75}
+.phero .goal-bar{background:color-mix(in oklab,currentColor 18%,transparent)}.phero .goal-bar i{background:currentColor}
+.ph-m,.ph-r{margin:0;font-size:15px}.ph-r{opacity:.8;font-size:14px}
+.ptoday{margin-top:18px;border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--panel);display:grid;gap:14px}.ptoday h3{margin:0;font-size:18px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.tcell{background:var(--soft);border-radius:14px;padding:12px 14px;display:grid;gap:2px}.tcell span{font-size:13px;color:var(--ink2)}.tcell b{font:700 22px/1.2 "Space Grotesk",Inter,sans-serif;overflow-wrap:anywhere}.tcell small{font-size:12px;color:var(--ink2)}
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.pk>div{background:var(--panel);padding:12px 14px;display:grid;gap:2px}.pk span{font-size:13px;color:var(--ink2)}.pk b{font:700 20px "Space Grotesk",Inter,sans-serif;overflow-wrap:anywhere}
+.hstrip{display:flex;flex-wrap:wrap;gap:5px}.hd{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font:700 13px Inter,sans-serif;font-style:normal}
+.hd.ok{background:light-dark(#d6f2e2,#163d29);color:light-dark(#1d7f4e,#6fe0a6)}.hd.ko{background:light-dark(#fbe0da,#45201a);color:light-dark(#b03c1f,#f5906e)}
+.ptwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.ptable{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;font-variant-numeric:tabular-nums}
+.ptable th,.ptable td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.ptable thead th{font:600 12px Inter,sans-serif;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;background:var(--soft);position:sticky;top:0}
+.ptable th[scope=row],.ptable thead th:first-child{text-align:left;position:sticky;left:0;background:var(--panel);z-index:1}.ptable thead th:first-child{background:var(--soft);z-index:2}
+.ptable tr.done td,.ptable tr.done th{color:var(--ink2)}.ptable tr.done td b{font-weight:500}.ptable tr.cur th,.ptable tr.cur td{background:color-mix(in oklab,var(--field) 70%,var(--panel));color:var(--fieldink)}
+.ptable tr:last-child th,.ptable tr:last-child td{border-bottom:0}
+.pwarn{margin-top:16px;border-left:3px solid var(--axis);padding:4px 0 4px 14px;color:var(--ink2);font-size:14px}.pwarn p{margin:4px 0}
+.plp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:6px}.plp>div{background:var(--soft);border-radius:12px;padding:10px 12px;display:grid;gap:2px}.plp span{font-size:12px;color:var(--ink2)}.plp b{font:700 17px "Space Grotesk",Inter,sans-serif;overflow-wrap:anywhere}
+.rappels{margin-top:26px;border-top:1px solid var(--ink);padding-top:14px}.rappels h3{margin:0 0 6px}.inl{display:inline-flex;align-items:center;gap:8px;font-weight:600}.inl select{width:auto;min-height:40px}
+.banner.pban{background:var(--field);color:var(--fieldink)}
 /* réglages : apparence, MT5, administration */
 .pals{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .pal{display:grid;gap:8px;justify-items:start;padding:10px;border-radius:12px;border:1px solid var(--axis);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;text-align:left}
@@ -518,6 +554,27 @@ code{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:va
 </form>
 </dialog>
 
+<dialog id="dlgPl" aria-labelledby="dplT">
+<form class="fm" id="fmPl" novalidate>
+  <div class="dh"><h2 id="dplT">Nouveau plan de trading</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div>
+  <label>Nom du plan<input id="pl-nom" maxlength="50" placeholder="ex. Plan or 300 €" autocomplete="off"></label>
+  <div id="pl-modeBox"><div class="fl"><span class="fl-l">Seul ou à plusieurs ?</span><div class="cg" id="cg-plmode"></div></div><div id="pl-who" hidden></div></div>
+  <h3 class="fh">Capital</h3>
+  <div class="fgrid"><label>Capital de départ<input id="pl-cap" inputmode="decimal" autocomplete="off"></label><label>Devise<select id="pl-dev"></select></label></div>
+  <h3 class="fh">Chaque jour</h3>
+  <div class="fgrid"><label><span>Objectif de gain <span class="hint">% du capital</span></span><input id="pl-gain" inputmode="decimal" autocomplete="off"></label><label><span>Perte max <span class="hint">% du capital</span></span><input id="pl-perte" inputmode="decimal" autocomplete="off"></label></div>
+  <h3 class="fh">Retraits</h3>
+  <div class="fgrid"><label><span>Retirer <span class="hint">% du capital</span></span><input id="pl-ret" inputmode="decimal" autocomplete="off" placeholder="0 = jamais"></label><label><span>Tous les <span class="hint">jours de plan</span></span><input id="pl-freq" inputmode="numeric" autocomplete="off"></label></div>
+  <h3 class="fh">Durée et objectif</h3>
+  <div class="fgrid"><label><span>Durée <span class="hint">jours de trading</span></span><input id="pl-jours" inputmode="numeric" autocomplete="off"></label><label><span>Objectif de capital <span class="hint">facultatif</span></span><input id="pl-obj" inputmode="decimal" autocomplete="off"></label><label>Début<input type="date" id="pl-debut"></label></div>
+  <div class="fl"><span class="fl-l">Jours de trading</span><div class="cg" id="cg-plsem"></div></div>
+  <div id="pl-prev" aria-live="polite"></div>
+  <p class="help">Chaque jour, appuyez sur vert si l’objectif est atteint, sur rouge sinon : en cas de rouge, vous refaites le même jour le lendemain. Ce plan est un outil de discipline, pas un conseil d’investissement.</p>
+  <p class="err" id="errPl" role="alert"></p>
+  <div class="actions sticky-actions"><span class="sp"></span><button type="button" class="btn ghost" data-close>Annuler</button><button class="btn" type="submit" id="pl-save">Créer le plan</button></div>
+</form>
+</dialog>
+
 <dialog id="dlgC" aria-labelledby="dcT" class="chat">
 <div class="fm">
   <div class="dh"><h2 id="dcT">Discussion</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div>
@@ -646,7 +703,7 @@ const hashStr=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))
 
 /* ---------- état ---------- */
 const defComptes=()=>[{id:'reel',nom:'Réel',type:'reel',devise:'CHF',capital:null,objMois:null,perteJour:null,tradesJour:null,risqueMax:1},{id:'demo',nom:'Démo',type:'demo',devise:'CHF',capital:null,objMois:null,perteJour:null,tradesJour:null,risqueMax:1}];
-const S={mode:'loading',loaded:false,trades:[],notes:[],profile:{v:2,comptes:defComptes(),partage:{actif:false,pseudo:'',comptes:['reel','demo'],notes:false}},conseils:{},compte:pref.get('compte')||'reel',period:'all',asset:'',q:'',view:'bilan',calMonth:'',calDay:'',demo:null,viewing:null,vCompte:'',visitor:false,community:[],names:{},lc:false,note:'',migrated:false,shareChecked:false,defisDocs:[],ld:false,defInit:false,defChecked:false,profils:{},prof:{},admin:false,v2:null,ctab:pref.get('ctab')||'fil',profilView:'',graph:'courbe'};
+const S={mode:'loading',loaded:false,trades:[],notes:[],profile:{v:2,comptes:defComptes(),partage:{actif:false,pseudo:'',comptes:['reel','demo'],notes:false}},conseils:{},compte:pref.get('compte')||'reel',period:'all',asset:'',q:'',view:'bilan',calMonth:'',calDay:'',demo:null,viewing:null,vCompte:'',visitor:false,community:[],names:{},lc:false,note:'',migrated:false,shareChecked:false,defisDocs:[],ld:false,defInit:false,defChecked:false,profils:{},prof:{},admin:false,v2:null,ctab:pref.get('ctab')||'fil',profilView:'',graph:'courbe',plans:[],dtab:pref.get('dtab')||'plans'};
 let B=null,tCol=null,nCol=null,DBX=null,UIDV=null,USR=null,ASSETS=null,SAMPLE=null,IMG_OK=false;
 
 const okId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(v);
@@ -750,7 +807,7 @@ function renderHeader(){
   if(S.asset&&!assets.includes(S.asset))S.asset='';
   const sel=$('#asset');sel.replaceChildren(new Option('Tous les actifs',''),...assets.map(a=>new Option(a,a)));sel.value=S.asset;
   $$('[data-v]').forEach(b=>{if(b.dataset.v===S.view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  const nb=S.mode==='db'?allDefis().filter(d=>d.me&&d.me.st==='invite'&&['attente','avenir','encours'].includes(d.status)).length:0,bd=$('#defBadge');bd.hidden=!nb;bd.textContent=nb;
+  const nb=(S.mode==='db'?allDefis().filter(d=>d.me&&d.me.st==='invite'&&['attente','avenir','encours'].includes(d.status)).length+planInvites().length:0)+(S.visitor?0:pendingPlans().length),bd=$('#defBadge');bd.hidden=!nb;bd.textContent=nb;
   $('#nav [data-v=partage] span').textContent=social()?'Réseau':'Partage';
   const fab=$('#fab');fab.hidden=ro()||['partage','reglages','defis'].includes(S.view)||!S.loaded;fab.textContent=S.view==='journal'?'+ Note':'+ Trade';
 }
@@ -761,6 +818,7 @@ function renderBanners(){
   if(S.demo&&!S.viewing)p.push('<div class="banner"><div class="wrap"><span><b>Aperçu</b> : trades fictifs, rien n’est enregistré.</span><button class="btn ghost" type="button" data-quit>Quitter l’aperçu</button></div></div>');
   const legacy=!S.demo&&!S.viewing&&S.loaded?S.trades.filter(t=>!t.compte).length:0;
   if(legacy)p.push(`<div class="banner"><div class="wrap"><span>${plural(legacy,'trade')} enregistré${legacy>1?'s':''} avant l’arrivée des comptes ${legacy>1?'sont rangés':'est rangé'} dans « Réel ». C’était :</span><div class="actions"><button class="btn ghost" type="button" data-legacy="reel">Du réel</button><button class="btn ghost" type="button" data-legacy="demo">De la démo</button></div></div></div>`);
+  if(S.view==='bilan'&&!S.viewing&&!S.demo){const pp=pendingPlans();if(pp.length){const q=pp[0],r=planRows(q)[pState(q).jour-1];p.push(`<div class="banner pban"><div class="wrap"><span><b>Plan du jour</b> · ${esc(q.nom)} : objectif ${esc(pMoney(r.gain,q.devise,true))}, perte max ${esc(pMoney(-r.perte,q.devise,true))}${pp.length>1?` (+${pp.length-1} autre${pp.length>2?'s':''})`:''}</span><button class="btn ghost" type="button" data-open-plan="${esc(q.id)}">Valider</button></div></div>`)}}
   $('#banners').innerHTML=p.join('');
 }
 function renderHero(ts,s){
@@ -1364,7 +1422,7 @@ async function removeTrade(id){if(S.demo){S.demo.trades=S.demo.trades.filter(x=>
 async function saveNote(n){if(S.demo){upsert(S.demo.notes,n);render();return}if(S.mode==='db'){await nCol.doc(n.id).set(body(n));scheduleShare();return}upsert(S.notes,n);persist();render()}
 async function removeNote(id){if(S.demo){S.demo.notes=S.demo.notes.filter(x=>x.id!==id);render();return}if(S.mode==='db'){await nCol.doc(id).delete();scheduleShare();return}S.notes=S.notes.filter(x=>x.id!==id);persist();render()}
 async function saveProfile(){fc={};render();if(S.mode==='db'){try{await B.set(JSON.parse(JSON.stringify(S.profile)));scheduleShare();scheduleDefis()}catch(e){toast('Réglages : '+wErr(e))}}else persist()}
-function persist(){if(S.mode!=='local')return;try{localStorage.setItem(KEY,JSON.stringify({v:2,profile:S.profile,trades:S.trades,notes:S.notes,conseils:S.conseils}))}catch(e){S.mode='mem';render()}}
+function persist(){if(S.mode!=='local')return;try{localStorage.setItem(KEY,JSON.stringify({v:2,profile:S.profile,trades:S.trades,notes:S.notes,conseils:S.conseils,plans:S.plans.map(p=>({...planDoc(p),id:p.id}))}))}catch(e){S.mode='mem';render()}}
 function wErr(x){const c=x&&x.code;if(c==='quota_exceeded')return 'l’espace de stockage est plein : exportez puis supprimez d’anciens trades.';if(c==='invalid_argument')return 'enregistrement refusé : votre accès ne permet peut-être pas d’enregistrer.';return 'connexion impossible pour le moment. Réessayez dans un instant.'}
 function aErr(x){const c=x&&x.code;return c==='too_large'?'Image trop lourde (20 Mo maximum).':c==='unsupported_type'?'Format d’image non accepté (JPEG, PNG, WebP ou GIF).':c==='quota_or_state'?'L’espace de stockage des captures est plein.':c==='rate_limited'?'Trop d’envois d’un coup, réessayez dans un instant.':'Envoi impossible, réessayez.'}
 function loadLocal(){
@@ -1372,7 +1430,9 @@ function loadLocal(){
     S.profile=normProfile(o.profile||(o.settings?{devise:o.settings.devise,capital:o.settings.capital}:null));applyLook();
     S.trades=(Array.isArray(o.trades)?o.trades:[]).map(t=>clean(t,t&&t.id)).filter(Boolean);
     S.notes=(Array.isArray(o.notes)?o.notes:[]).map(n=>cleanNote(n,n&&n.id)).filter(Boolean);
-    S.conseils=o.conseils&&typeof o.conseils==='object'?o.conseils:{}}}catch(e){S.mode='mem'}
+    S.conseils=o.conseils&&typeof o.conseils==='object'?o.conseils:{};
+    S.plans=(Array.isArray(o.plans)?o.plans:[]).map(x=>cleanPlan(x,x&&x.id)).filter(Boolean)}}catch(e){S.mode='mem'}
+  S.plansLoaded=true;
   S.loaded=true;fc={};render();
 }
 async function initStore(){
@@ -1381,7 +1441,7 @@ async function initStore(){
     ASSETS=a||null;SAMPLE=sm||null;USR=u||null;
     if(SAMPLE){try{const lim=await SAMPLE.limits();IMG_OK=!!(lim&&lim.images)}catch(e){}}
     const id=u?await u.id():null;
-    if(d&&id){DBX=d;UIDV=id;B=d.doc('data/users/'+id+'/journal');tCol=B.collection('trades');nCol=B.collection('notes');S.mode='db';
+    if(d&&id){DBX=d;UIDV=id;B=d.doc('data/users/'+id+'/journal');tCol=B.collection('trades');nCol=B.collection('notes');pCol=B.collection('plans');S.mode='db';
       try{if(typeof u.can==='function'&&(await u.can('data.write'))===false){S.visitor=true;if(!location.hash)S.view='partage'}}catch(e){}
       try{const me=await u.me();if(me&&me.name)S.names[id]=me.name}catch(e){}
       render();subscribe();if(WEB)checkAdmin();return}
@@ -1398,6 +1458,7 @@ function subscribe(){
   tCol.onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(timer);S.note=''}S.trades=s.docs.map(d=>clean(d.data(),d.id)).filter(Boolean);S.loaded=true;lt=true;render();ready()},
     e=>{clearTimeout(timer);S.loaded=true;S.note=e&&e.code==='revoked'?'':'Impossible de charger vos trades pour le moment.';render()});
   nCol.onSnapshot(s=>{S.notes=s.docs.map(d=>cleanNote(d.data(),d.id)).filter(Boolean);render()},()=>{});
+  pCol.onSnapshot(s=>{S.plans=s.docs.map(d=>cleanPlan(d.data(),d.id)).filter(Boolean);S.plansLoaded=true;render()},()=>{S.plansLoaded=true;render()});
   DBX.collection('partage').onSnapshot(s=>{
     S.community=s.docs.map(d=>cleanShare(d.data(),d.id)).filter(Boolean);S.lc=true;
     if(S.viewing){const o=S.community.find(x=>x.uid===S.viewing.uid);if(!o||!o.comptes.some(c=>c.id===S.vCompte)){S.viewing=null;toast('Ce compte n’est plus partagé.');if(S.view!=='partage'){go('partage');return}}else S.viewing={uid:o.uid,nom:nameOf(o),comptes:o.comptes,trades:o.trades,notes:o.notes,notesPartagees:o.notesPartagees}}
@@ -1405,7 +1466,7 @@ function subscribe(){
     render();ready()},()=>{S.lc=true;render()});
   DBX.collection('defis').onSnapshot(s=>{
     S.defisDocs=s.docs.map(d=>cleanDefisDoc(d.data(),d.id)).filter(Boolean);if(!defBusy)MY=S.defisDocs.find(x=>x.uid===UIDV)||null;S.ld=true;
-    resolveNames(S.defisDocs.map(x=>x.uid).concat(...S.defisDocs.map(x=>[].concat(...x.crees.map(d=>d.participants)))));
+    resolveNames(S.defisDocs.map(x=>x.uid).concat(...S.defisDocs.map(x=>[].concat(...x.crees.concat(x.plans).map(d=>d.participants)))));
     render();if(lp&&lt&&!S.defChecked){S.defChecked=true;setTimeout(syncDefis,1500)}},()=>{S.ld=true;render()});
   if(WEB)DBX.collection('profils').onSnapshot(s=>{const m={},pr={};for(const d of s.docs){const x=d.data();if(okUid(d.id)&&x&&typeof x.nom==='string'){m[d.id]=x.nom.slice(0,40);pr[d.id]={nom:m[d.id],bio:str(x.bio,300),avatar:okImg(x.avatar)?x.avatar:'',inscrit:str(x.inscrit,40)}}}S.profils=m;S.prof=pr;if(['partage','defis'].includes(S.view))render()},()=>{});
 }
@@ -1425,18 +1486,19 @@ function cleanDefi(d){
 }
 function cleanDefisDoc(o,uidv){
   if(!o||typeof o!=='object'||!okUid(uidv))return null;
-  const crees=(Array.isArray(o.crees)?o.crees.slice(-200):[]).map(cleanDefi).filter(Boolean);
+  const raw=Array.isArray(o.crees)?o.crees.slice(-200):[],crees=raw.filter(d=>!d||d.type!=='plan').map(cleanDefi).filter(Boolean),plans=raw.filter(d=>d&&d.type==='plan').map(cleanPlanEntry).filter(Boolean).slice(-50);
   const part={};
   if(o.part&&typeof o.part==='object')for(const[k,p]of Object.entries(o.part).slice(0,400)){if(!okId(k)||!p||typeof p!=='object')continue;
     const sc=p.score&&typeof p.score==='object'?{n:Math.max(0,Math.round(num(p.score.n)||0)),v:num(p.score.v),devise:okDev(p.score.devise)||'CHF',maj:str(p.score.maj,40)}:null;
-    part[k]={statut:p.statut==='refuse'?'refuse':p.statut==='accepte'?'accepte':'',compte:p.compte&&typeof p.compte==='object'&&okId(p.compte.id)?{id:p.compte.id,nom:str(p.compte.nom,30)||'Compte',type:p.compte.type==='demo'?'demo':'reel'}:null,score:sc}}
-  return{uid:uidv,pseudo:str(o.pseudo,40),crees,part};
+    const pr=p.prog&&typeof p.prog==='object'?{jour:Math.max(0,Math.round(num(p.prog.jour)||0)),ok:Math.max(0,Math.round(num(p.prog.ok)||0)),ko:Math.max(0,Math.round(num(p.prog.ko)||0)),serie:Math.max(0,Math.round(num(p.prog.serie)||0)),fini:p.prog.fini===true,maj:str(p.prog.maj,40)}:null;
+    part[k]={prog:pr,statut:p.statut==='refuse'?'refuse':p.statut==='accepte'?'accepte':'',compte:p.compte&&typeof p.compte==='object'&&okId(p.compte.id)?{id:p.compte.id,nom:str(p.compte.nom,30)||'Compte',type:p.compte.type==='demo'?'demo':'reel'}:null,score:sc}}
+  return{uid:uidv,pseudo:str(o.pseudo,40),crees,plans,part};
 }
 let MY=null,defBusy=0,defQ=Promise.resolve();
-const myDefis=()=>MY||{uid:UIDV,pseudo:'',crees:[],part:{}};
+const myDefis=()=>MY||{uid:UIDV,pseudo:'',crees:[],plans:[],part:{}};
 function writeMy(mut){
-  defBusy++;const cur=JSON.parse(JSON.stringify(myDefis()));mut(cur);cur.crees=cur.crees.slice(-150);cur.pseudo=S.profile.partage.pseudo||S.profils[UIDV]||'';MY=cur;if(S.view==='defis')render();
-  defQ=defQ.then(()=>DBX.doc('defis/'+UIDV).set({v:2,pseudo:MY.pseudo,crees:MY.crees,part:MY.part})).catch(e=>toast('Défis : '+wErr(e))).finally(()=>{defBusy--});return defQ;
+  defBusy++;const cur=JSON.parse(JSON.stringify(myDefis()));cur.plans=cur.plans||[];mut(cur);cur.crees=cur.crees.slice(-150);cur.plans=cur.plans.slice(-50);cur.pseudo=S.profile.partage.pseudo||S.profils[UIDV]||'';MY=cur;if(S.view==='defis')render();
+  defQ=defQ.then(()=>DBX.doc('defis/'+UIDV).set({v:2,pseudo:MY.pseudo,crees:MY.crees.concat(MY.plans||[]),part:MY.part})).catch(e=>toast('Défis : '+wErr(e))).finally(()=>{defBusy--});return defQ;
 }
 const nameReal=u=>{const c=S.community.find(x=>x.uid===u),d=S.defisDocs.find(x=>x.uid===u);return S.profils[u]||(c&&c.pseudo)||(d&&d.pseudo)||S.names[u]||(u===UIDV&&S.profile.partage.pseudo)||'Trader'};
 const nameOfUid=u=>u===UIDV?'Vous':nameReal(u);
@@ -1514,14 +1576,20 @@ function defiCard(d){
   ${body}
   ${d.status==='attente'&&me&&me.st==='accepte'?`<p class="hint">En attente de réponse${d.mode==='equipes'?' : il faut au moins une personne par équipe':d.pend.length>1?' des personnes invitées':` de ${esc(nameOfUid(d.pend[0]?d.pend[0].uid:opU))}`}.</p>`:''}${act}</article>`;
 }
+let dvDirty=false;
 function renderDefis(){
-  const box=$('#dv');
-  if(S.mode!=='db'){box.innerHTML=`<div class="sec-h"><h2>Défis</h2></div><p class="muted">${S.mode==='loading'?'Chargement…':'Les défis fonctionnent seulement quand l’appli est ouverte dans Claude.'}</p>`;return}
-  if(!S.ld){box.innerHTML='<div class="sec-h"><h2>Défis</h2></div><p class="muted">Chargement…</p>';return}
+  const box=$('#dv'),ae=document.activeElement;
+  if(box.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)&&!ae.closest('dialog')){dvDirty=true;return}dvDirty=false;
+  const tab=S.dtab==='defis'?'defis':'plans',nInv=S.mode==='db'?allDefis().filter(d=>d.me&&d.me.st==='invite'&&['attente','avenir','encours'].includes(d.status)).length:0;
+  const tabs=`<div class="chips subtabs" role="group" aria-label="Rubriques"><button type="button" class="chip" data-dtab="plans" aria-pressed="${tab==='plans'}">Plans de trading</button><button type="button" class="chip" data-dtab="defis" aria-pressed="${tab==='defis'}">Défis${nInv?` (${nInv})`:''}</button></div>`;
+  if(tab==='plans'){if(S.mode==='db'&&!S.visitor&&!S.defInit&&S.ld&&!S.defisDocs.some(x=>x.uid===UIDV)&&!MY){S.defInit=true;writeMy(()=>{})}
+    box.innerHTML=PL.openId&&(S.plans.some(p=>p.id===PL.openId)||!S.plansLoaded)?renderPlans():`<div class="sec-h"><h2>Défis</h2><span>${S.plans.filter(p=>p.actif&&!pState(p).fini).length?plural(S.plans.filter(p=>p.actif&&!pState(p).fini).length,'plan')+' en cours':''}</span></div>`+tabs+(S.loaded?renderPlans():'<p class="muted">Chargement…</p>');return}
+  if(S.mode!=='db'){box.innerHTML=`<div class="sec-h"><h2>Défis</h2></div>${tabs}<p class="muted">${S.mode==='loading'?'Chargement…':'Les défis entre amis fonctionnent quand l’appli est connectée (sur le site ou dans Claude). Les plans de trading marchent partout.'}</p>`;return}
+  if(!S.ld){box.innerHTML=`<div class="sec-h"><h2>Défis</h2></div>${tabs}<p class="muted">Chargement…</p>`;return}
   if(!S.visitor&&!S.defInit&&!S.defisDocs.some(x=>x.uid===UIDV)&&!MY){S.defInit=true;writeMy(()=>{});return}
   const L=allDefis(),mine=d=>d.me&&d.me.st==='accepte',g=k=>L.filter(d=>d.status===k&&mine(d)),fin=g('fini');let w=0,l=0,e=0;fin.forEach(d=>{const v=classement(d).res;if(v>0)w++;else if(v<0)l++;else e++});
   const sec=(t,a,empty)=>a.length?`<h3 class="dsec">${t}</h3>`+a.map(defiCard).join(''):empty?`<h3 class="dsec">${t}</h3><p class="muted">${empty}</p>`:'';
-  let h=`<div class="sec-h"><h2>Défis</h2><span>${fin.length?`${plural(w,'victoire')} · ${plural(l,'défaite')} · ${plural(e,'égalité')}`:''}</span></div>
+  let h=`<div class="sec-h"><h2>Défis</h2><span>${fin.length?`${plural(w,'victoire')} · ${plural(l,'défaite')} · ${plural(e,'égalité')}`:''}</span></div>${tabs}
   <p class="lead">À deux, tous contre tous ou en équipes : le plus gros gain, le meilleur rendement, le plus de R, la meilleure réussite ou la meilleure discipline sur la même période. Seuls les scores du défi sont partagés, pas vos trades.</p>`;
   if(!S.visitor)h+='<div class="actions"><button class="btn" type="button" data-defi-new>+ Nouveau défi</button></div>';
   const inv=L.filter(d=>d.me&&d.me.st==='invite'&&['attente','avenir','encours'].includes(d.status));
@@ -1587,6 +1655,8 @@ function renderChipsT(){chips('#cg-emo',EMO,k=>F.emo===k,'emo');chips('#cg-plan'
 function calc(){const e=num($('#f-entree').value),s=num($('#f-sortie').value),q=num($('#f-qte').value),f=num($('#f-frais').value)||0;if(e==null||s==null||q==null)return null;return r2((fmT.elements.sens.value==='short'?e-s:s-e)*q-f)}
 function formTrade(){return{entree:num($('#f-entree').value),stop:num($('#f-stop').value),tp:num($('#f-tp').value),qte:num($('#f-qte').value),risque:pos($('#f-risque').value),resultat:num($('#f-res').value),sens:fmT.elements.sens.value}}
 function myActiveDefis(){if(S.mode!=='db'||S.demo||S.viewing||S.visitor)return[];const gel=iso(new Date(Date.now()-3*864e5));return allDefis().filter(d=>d.me&&d.me.st==='accepte'&&d.me.p&&d.me.p.compte&&['attente','avenir','encours','fini'].includes(d.status)&&d.fin>=gel)}
+$('#dv').addEventListener('change',e=>{if(e.target.matches('[data-rp-h]'))pushHour(+e.target.value)});
+$('#dv').addEventListener('focusout',()=>setTimeout(()=>{if(dvDirty&&!$('#dv').contains(document.activeElement)&&S.view==='defis')render()},0));
 function renderDefisT(){
   const date=okDate($('#f-date').value),cid=$('#f-compte').value,L=ro()?[]:myActiveDefis().filter(d=>date&&date>=d.debut&&date<=d.fin);
   $('#f-defisBox').hidden=!L.length;if(!L.length)return;
@@ -1690,6 +1760,163 @@ $('#f-ask').addEventListener('click',async()=>{
 });
 function fillLists(){const a=allT(),fill=(id,vals)=>$(id).replaceChildren(...[...new Set(vals.filter(Boolean))].sort().map(v=>new Option(v,v)));fill('#dl-actifs',a.map(t=>t.actif));fill('#dl-setups',a.map(t=>t.setup))}
 
+/* ---------- plans de trading ---------- */
+let pCol=null;const PL={edit:'',sel:new Set(),mode:'solo',all:false,openId:''};
+const pNum=(v,lo,hi,def)=>{const x=num(v);return x==null||!Number.isFinite(x)?def:Math.min(hi,Math.max(lo,x))};
+function cleanPlanDef(o){if(!o||typeof o!=='object')return null;
+  return{nom:str(o.nom,50).trim()||'Mon plan',capital:pNum(o.capital,1,1e12,300),devise:okDev(o.devise)||'EUR',gain:pNum(o.gain,.01,1000,2),perte:pNum(o.perte,0,100,1),retrait:pNum(o.retrait,0,100,0),freq:Math.round(pNum(o.freq,1,365,7)),jours:Math.round(pNum(o.jours,1,365,20)),objectif:pos(o.objectif)||null,semaine:o.semaine!==false,debut:okDate(o.debut)||iso(new Date())}}
+function cleanPlan(o,id){const d=cleanPlanDef(o);if(!d||!okId(id))return null;const h={};
+  if(o.hist&&typeof o.hist==='object')for(const[k,v]of Object.entries(o.hist).slice(-600))if(okDate(k)&&(v===1||v===0))h[k]=v;
+  return{...d,id,hist:h,actif:o.actif!==false,groupe:okUid(o.groupe)?o.groupe:'',cree:Number(o.cree)||0}}
+function cleanPlanEntry(d){if(!d||d.type!=='plan'||!okId(d.id))return null;let ps=Array.isArray(d.participants)?d.participants.filter(okUid).slice(0,30):[];ps=[...new Set(ps)];if(!ps.length)return null;
+  const def=cleanPlanDef({...(d.plan&&typeof d.plan==='object'?d.plan:{}),nom:d.titre,debut:d.debut});
+  return{type:'plan',id:d.id,titre:def.nom,participants:ps,adversaire:ps[0],debut:def.debut,fin:okDate(d.fin)||def.debut,cree:Number(d.cree)||0,annule:d.annule===true,plan:def}}
+const pCache=new Map();
+function planRows(p){const k=[p.capital,p.gain,p.perte,p.retrait,p.freq,p.jours].join('|');if(pCache.has(k))return pCache.get(k);
+  const rows=[];let cap=p.capital,cum=0;
+  for(let j=1;j<=p.jours;j++){const debut=cap,gain=debut*p.gain/100,perte=debut*p.perte/100,avant=debut+gain,ret=p.retrait>0&&j%p.freq===0?avant*p.retrait/100:0;cum+=ret;const fin=avant-ret;rows.push({j,debut,gain,perte,ret,cum,fin});cap=fin}
+  if(pCache.size>40)pCache.clear();pCache.set(k,rows);return rows}
+const isTD=(p,d)=>!p.semaine||![0,6].includes(d.getDay());
+function pState(p){
+  const today=iso(new Date()),ents=Object.entries(p.hist).sort((a,b)=>a[0]<b[0]?-1:1),ok=ents.filter(e=>e[1]===1).length,ko=ents.length-ok;
+  let serie=0;for(let i=ents.length-1;i>=0&&ents[i][1]===1;i--)serie++;
+  const t=p.hist[today],fini=ok>=p.jours,rest=!isTD(p,new Date()),avant=today<p.debut;
+  const jour=Math.min(p.jours,ok+1),jourAuj=t===1?ok:jour;
+  return{ok,ko,serie,t,fini,rest,avant,jour,jourAuj,ents,today,pending:p.actif&&!fini&&!avant&&!rest&&t===undefined}}
+function estFin(p,st){let need=p.jours-st.ok;if(need<=0)return null;const d=new Date();if(st.t!==undefined||st.rest||st.avant)d.setDate(d.getDate()+1);if(st.avant){const a=pd(p.debut);if(a>d)d.setTime(a.getTime())}
+  let last=null,guard=0;while(need>0&&guard++<2000){if(isTD(p,d)){need--;last=new Date(d)}d.setDate(d.getDate()+1)}return last}
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function pMoney(v,cur,signed){const a=Math.abs(v);
+  if(a>=1e15){const e=Math.floor(Math.log10(a)),m=a/Math.pow(10,e);return(v<0?'−':signed?'+':'')+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(m)+' × 10'+String(e).split('').map(x=>SUP[+x]).join('')+' '+(cur==='EUR'?'€':cur==='USD'?'$':cur)}
+  if(a>=1e6){try{return(signed&&v>0?'+':'')+new Intl.NumberFormat('fr-FR',{style:'currency',currency:cur,notation:'compact',maximumFractionDigits:1}).format(v).replace(/-/g,'−')}catch(e){}}
+  if(a>=10||a===0){try{return new Intl.NumberFormat('fr-FR',{style:'currency',currency:cur,signDisplay:signed?'exceptZero':'auto',maximumFractionDigits:0,minimumFractionDigits:0}).format(v).replace(/-/g,'−')}catch(e){}}try{return new Intl.NumberFormat('fr-FR',{style:'currency',currency:cur,signDisplay:signed?'exceptZero':'auto',maximumFractionDigits:2,minimumFractionDigits:0}).format(v).replace(/-/g,'−')}catch(e){}return money(v,!!signed,false,cur)}
+const f1p=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
+function prochain(p){const st=pState(p),r=planRows(p)[Math.min(p.jours,st.ok+1)-1];return st.fini||!r?null:{jour:r.j,sur:p.jours,objectif:pMoney(r.gain,p.devise,true),perte:pMoney(-r.perte,p.devise,true)}}
+function planDoc(p){return{nom:p.nom,capital:p.capital,devise:p.devise,gain:p.gain,perte:p.perte,retrait:p.retrait,freq:p.freq,jours:p.jours,objectif:p.objectif,semaine:p.semaine,debut:p.debut,hist:p.hist,actif:p.actif,fini:pState(p).fini,groupe:p.groupe||'',cree:p.cree||Date.now(),prochain:prochain(p)}}
+async function savePlan(p){
+  const i=S.plans.findIndex(x=>x.id===p.id);if(i>=0)S.plans[i]=p;else S.plans.push(p);render();
+  if(S.mode==='db'){try{await pCol.doc(p.id).set(JSON.parse(JSON.stringify(planDoc(p))))}catch(e){toast('Plan : '+wErr(e))}}else persist();
+  if(p.groupe&&S.mode==='db'){const st=pState(p);writeMy(cur=>{const o=cur.part[p.id]||{};cur.part[p.id]={...o,statut:'accepte',prog:{jour:st.ok,ok:st.ok,ko:st.ko,serie:st.serie,fini:st.fini,maj:new Date().toISOString()}}})}
+}
+async function removePlan(id){S.plans=S.plans.filter(x=>x.id!==id);render();if(S.mode==='db'){try{await pCol.doc(id).delete()}catch(e){toast('Plan : '+wErr(e))}}else persist()}
+/* plans de groupe (publics dans le document des défis) */
+function groupPlans(){
+  if(S.mode!=='db'||!UIDV)return[];const docs=S.defisDocs.filter(x=>x.uid!==UIDV).concat([myDefis()]),docOf=u=>u===UIDV?myDefis():S.defisDocs.find(x=>x.uid===u),out=[];
+  for(const doc of docs)for(const g of(doc.plans||[])){const a=doc.uid,mem=[a,...g.participants.filter(u=>u!==a)];if(!mem.includes(UIDV))continue;
+    const M=mem.map(u=>{const dd=docOf(u),pp=dd&&dd.part[g.id]||null;return{uid:u,p:pp,st:u===a?'accepte':pp&&pp.statut==='accepte'?'accepte':pp&&pp.statut==='refuse'?'refuse':'invite'}});
+    out.push({...g,createur:a,M,me:M.find(m=>m.uid===UIDV)})}
+  return out.sort((x,y)=>y.cree-x.cree)}
+function planInvites(){return groupPlans().filter(g=>!g.annule&&g.me&&g.me.st==='invite'&&!S.plans.some(p=>p.id===g.id))}
+function pendingPlans(){return S.plans.filter(p=>pState(p).pending)}
+/* rendu */
+const pBar=(p,st)=>`<div class="goal-bar pbar"><i style="width:${(st.ok/p.jours*100).toFixed(1)}%"></i></div>`;
+function okkoHTML(p,st,big){
+  if(!p.actif)return'<p class="hint">Plan en pause.</p>';
+  if(st.fini)return`<p class="pmsg win">Plan terminé : ${plural(p.jours,'jour')} validés. Bravo !</p>`;
+  if(st.avant)return`<p class="pmsg">Le plan commence le ${esc(fDL.format(pd(p.debut)))}.</p>`;
+  if(st.t===1)return`<p class="pmsg win">✓ Objectif du jour ${st.ok} atteint. ${st.ok<p.jours?`Prochain : jour ${st.ok+1}.`:''}</p><button type="button" class="linkbtn" data-pclear="${esc(p.id)}">Changer ma réponse</button>`;
+  if(st.t===0)return`<p class="pmsg loss">✗ Pas atteint aujourd’hui. Demain, vous refaites le jour ${st.jour}.</p><button type="button" class="linkbtn" data-pclear="${esc(p.id)}">Changer ma réponse</button>`;
+  if(st.rest)return`<p class="pmsg">Week-end : pas de trading. Reprise au prochain jour ouvré avec le jour ${st.jour}.</p>`;
+  return`<div class="okko${big?' big':''}"><button type="button" class="b-ok" data-pok="${esc(p.id)}"><span aria-hidden="true">✓</span> ${big?'Objectif atteint':'Atteint'}</button><button type="button" class="b-ko" data-pko="${esc(p.id)}"><span aria-hidden="true">✗</span> Pas atteint</button></div>`}
+function planCard(p){const st=pState(p),r=planRows(p)[st.jourAuj-1]||planRows(p)[0];
+  return`<article class="pcard${st.pending?' due':''}"><button type="button" class="pc-open" data-open-plan="${esc(p.id)}" aria-label="Ouvrir le plan ${esc(p.nom)}"></button>
+  <div class="pc-h"><b>${esc(p.nom)}</b><span class="tag">${p.groupe?'À plusieurs':'Solo'}</span></div>
+  <div class="pc-p"><span>Jour <b>${st.fini?p.jours:st.jourAuj}</b> sur ${p.jours}</span>${pBar(p,st)}</div>
+  ${st.fini?'':`<div class="pc-t"><span>Objectif du jour <b class="g-tx">${esc(pMoney(r.gain,p.devise,true))}</b></span><span>Perte max <b class="l-tx">${esc(pMoney(-r.perte,p.devise,true))}</b></span></div>`}
+  <div class="pc-a">${okkoHTML(p,st,false)}</div></article>`}
+function realisme(p){const lo=p.perte>0?p.capital*Math.pow(1-p.perte/100,5):p.capital,m=[];
+  if(p.gain>3)m.push(`${f1p.format(p.gain)} % par jour, c’est bien au-dessus de ce que font les professionnels (souvent quelques % par mois) : prenez ce plan comme un défi, pas comme une prévision.`);
+  else if(p.gain>1)m.push(`${f1p.format(p.gain)} % par jour, c’est très ambitieux : sur la durée, peu de traders tiennent ce rythme.`);
+  if(p.perte>0)m.push(`Après 5 jours rouges de suite à la perte max, il resterait ${pMoney(lo,p.devise)} (${pct(lo/p.capital-1,true)}).`);
+  if(p.perte>3)m.push('Une perte max au-dessus de 2 à 3 % par jour met vite le capital en danger.');
+  return m}
+function planTable(p,st){
+  const rows=planRows(p),cur=st.fini?0:st.jourAuj,a=PL.all?0:Math.max(0,cur-3),b=PL.all?rows.length:Math.min(rows.length,a+12);
+  return`<div class="ptwrap" tabindex="0" aria-label="Tableau du plan"><table class="ptable"><thead><tr><th scope="col">Jour</th><th scope="col">Début</th><th scope="col">Objectif</th><th scope="col">Perte max</th><th scope="col">Retrait</th><th scope="col">Retraits cumulés</th><th scope="col">Fin</th></tr></thead><tbody>${rows.slice(a,b).map(r=>{const done=r.j<=st.ok,now=r.j===cur;return`<tr class="${done?'done':''}${now?' cur':''}"><th scope="row">${done?'<span aria-label="validé">✓</span> ':''}${r.j}</th><td>${esc(pMoney(r.debut,p.devise))}</td><td class="g-tx">${esc(pMoney(r.gain,p.devise,true))}</td><td class="l-tx">${esc(pMoney(-r.perte,p.devise,true))}</td><td>${r.ret?esc(pMoney(r.ret,p.devise)):'—'}</td><td>${r.cum?esc(pMoney(r.cum,p.devise)):'—'}</td><td><b>${esc(pMoney(r.fin,p.devise))}</b></td></tr>`}).join('')}</tbody></table></div>
+  ${rows.length>12?`<div class="actions"><button type="button" class="btn ghost sm" data-plan-all>${PL.all?'Réduire le tableau':`Voir les ${rows.length} jours`}</button></div>`:''}`}
+function planDetail(p){
+  const st=pState(p),rows=planRows(p),r=rows[(st.fini?p.jours:st.jourAuj)-1],last=rows[rows.length-1],okRows=rows.slice(0,st.ok),retOk=okRows.length?okRows[okRows.length-1].cum:0,capNow=okRows.length?okRows[okRows.length-1].fin:p.capital,ef=estFin(p,st);
+  const objJ=p.objectif?rows.find(x=>x.fin>=p.objectif):null,g=p.groupe?groupPlans().find(x=>x.id===p.id):null;
+  let h=`<div class="actions"><button type="button" class="btn ghost sm" data-back-plans>‹ Mes plans</button></div>
+  <section class="phero"><span class="ph-k">Plan de trading · ${p.groupe?'à plusieurs':'solo'}</span><h2>${esc(p.nom)}</h2>
+   <p class="ph-big">Jour ${st.fini?p.jours:st.jourAuj} <small>sur ${p.jours}</small></p>${pBar(p,st)}
+   <p class="ph-m">${esc(pMoney(p.capital,p.devise))} au départ → ${esc(pMoney(last.fin,p.devise))} visés${last.cum?` + ${esc(pMoney(last.cum,p.devise))} retirés`:''}${ef&&!st.fini?` · fin estimée le ${esc(fDY.format(ef))}`:''}</p>
+   <p class="ph-r">${esc(f1p.format(p.gain))} % de gain par jour · perte max ${esc(f1p.format(p.perte))} %${p.retrait?` · retrait de ${esc(f1p.format(p.retrait))} % tous les ${plural(p.freq,'jour')}`:''} · ${p.semaine?'du lundi au vendredi':'tous les jours'}</p></section>`;
+  if(!st.fini&&r)h+=`<section class="ptoday"><h3>${st.t===1?`Jour ${st.jourAuj} : validé aujourd’hui`:`Aujourd’hui : jour ${st.jourAuj}`}</h3>
+   <div class="tgrid"><div class="tcell"><span>Capital de départ</span><b>${esc(pMoney(r.debut,p.devise))}</b></div><div class="tcell up"><span>Objectif</span><b class="g-tx">${esc(pMoney(r.gain,p.devise,true))}</b></div><div class="tcell down"><span>Perte max</span><b class="l-tx">${esc(pMoney(-r.perte,p.devise,true))}</b><small>arrêtez-vous là</small></div>${r.ret?`<div class="tcell"><span>Retrait à faire</span><b>${esc(pMoney(r.ret,p.devise))}</b></div>`:''}<div class="tcell"><span>Fin visée</span><b>${esc(pMoney(r.fin,p.devise))}</b></div></div>
+   ${okkoHTML(p,st,true)}${st.pending?'<p class="hint">Pas atteint ou en perte ? Appuyez sur rouge : vous refaites ce même jour demain.</p>':''}</section>`;
+  else h+=`<section class="ptoday">${okkoHTML(p,st,true)}</section>`;
+  h+=`<div class="pk"><div><span>Jours validés</span><b>${st.ok}</b></div><div><span>Jours à refaire</span><b>${st.ko}</b></div><div><span>Série en cours</span><b>${st.serie}</b></div><div><span>Réussite</span><b>${st.ok+st.ko?pct(st.ok/(st.ok+st.ko)):'—'}</b></div><div><span>Capital visé atteint</span><b>${esc(pMoney(capNow,p.devise))}</b></div><div><span>Retraits encaissés</span><b>${esc(pMoney(retOk,p.devise))}</b></div></div>`;
+  if(p.objectif)h+=`<p class="hint">Objectif de capital ${esc(pMoney(p.objectif,p.devise))} : ${objJ?`atteint au jour ${objJ.j} du plan.`:`pas atteint en ${plural(p.jours,'jour')} avec ces réglages.`}</p>`;
+  const ents=st.ents.slice(-35);if(ents.length)h+=`<h3 class="dsec">Vos derniers jours</h3><div class="hstrip">${ents.map(([d,v])=>`<i class="hd ${v?'ok':'ko'}" title="${esc(fD.format(pd(d)))} : ${v?'objectif atteint':'à refaire'}">${v?'✓':'✗'}</i>`).join('')}</div>`;
+  if(g){const rk=g.M.filter(m=>m.st==='accepte').map(m=>({uid:m.uid,pr:m.uid===UIDV?{jour:st.ok,ok:st.ok,ko:st.ko,serie:st.serie,fini:st.fini}:m.p&&m.p.prog||{jour:0,ok:0,ko:0,serie:0}})).sort((x,y)=>y.pr.jour-x.pr.jour||y.pr.serie-x.pr.serie);
+    h+=`<h3 class="dsec">Le groupe</h3><div class="drows">${rk.map((x,i)=>`<div class="drow${i===0&&x.pr.jour>0?' lead':''}"><span class="dn"><span class="rk">${i+1}</span><b>${esc(nameOfUid(x.uid))}</b></span><span class="hint">série ${x.pr.serie} · ${plural(x.pr.ko||0,'jour')} à refaire</span><b class="dv">jour ${Math.min(p.jours,x.pr.jour)}/${p.jours}</b></div>`).join('')}${g.M.filter(m=>m.st==='invite').map(m=>`<div class="drow wait"><span class="dn"><b>${esc(nameOfUid(m.uid))}</b></span><span class="hint">invité</span><b class="dv">—</b></div>`).join('')}</div>${WEB?`<div class="actions"><button class="btn ghost sm" type="button" data-chat="${esc(p.id)}">Discussion du groupe</button></div>`:''}`}
+  h+=`<h3 class="dsec">Le plan complet</h3>${planTable(p,st)}`;
+  const rm=realisme(p);if(rm.length)h+=`<div class="pwarn">${rm.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`;
+  h+=rappelsHTML();
+  h+=`<div class="actions" style="margin-top:22px">${p.groupe?'':`<button type="button" class="btn ghost sm" data-plan-edit="${esc(p.id)}">Modifier</button>`}<button type="button" class="btn ghost sm" data-plan-reset="${esc(p.id)}">Recommencer à zéro</button><button type="button" class="btn danger sm" data-plan-del="${esc(p.id)}">${p.groupe&&g&&g.createur!==UIDV?'Quitter le plan':'Supprimer le plan'}</button></div>`;
+  return h}
+function renderPlans(){
+  if(PL.openId){const p=S.plans.find(x=>x.id===PL.openId);if(p)return planDetail(p);if(!S.plansLoaded)return'<p class="muted">Chargement…</p>';PL.openId=''}
+  const inv=planInvites(),act=S.plans.filter(p=>p.actif&&!pState(p).fini),done=S.plans.filter(p=>pState(p).fini||!p.actif);
+  let h=`<p class="lead">Fixez votre capital, votre objectif et votre perte max par jour, vos retraits : l’appli calcule tout le plan, jour après jour. Chaque soir, vert si l’objectif est atteint, rouge sinon (vous refaites alors le même jour le lendemain).</p>`;
+  if(!S.visitor)h+='<div class="actions"><button class="btn" type="button" data-plan-new>+ Nouveau plan</button></div>';
+  if(inv.length)h+=`<h3 class="dsec">Invitations</h3>${inv.map(g=>`<article class="pcard"><div class="pc-h"><b>${esc(g.titre)}</b><span class="tag">À plusieurs</span></div><p class="hint">${esc(nameOfUid(g.createur))} vous invite : ${esc(f1p.format(g.plan.gain))} % par jour, perte max ${esc(f1p.format(g.plan.perte))} %, ${plural(g.plan.jours,'jour')}${g.plan.retrait?`, retrait de ${esc(f1p.format(g.plan.retrait))} % tous les ${plural(g.plan.freq,'jour')}`:''}.</p><div class="fgrid"><label>Mon capital de départ<input inputmode="decimal" data-inv-cap="${esc(g.id)}" value="${esc(String(g.plan.capital))}"></label><label>Devise<select data-inv-dev="${esc(g.id)}">${DEVISES.map(d=>`<option${d===g.plan.devise?' selected':''}>${d}</option>`).join('')}</select></label></div><div class="actions"><button class="btn" type="button" data-plan-acc="${esc(g.id)}">Rejoindre</button><button class="btn ghost" type="button" data-plan-ref="${esc(g.id)}">Refuser</button></div></article>`).join('')}`;
+  h+=act.length?`<h3 class="dsec">En cours</h3>${act.map(planCard).join('')}`:(inv.length?'':'<p class="muted" style="margin-top:18px">Aucun plan pour l’instant. Créez-en un : seul, ou à plusieurs pour vous motiver.</p>');
+  if(done.length)h+=`<details class="more" style="margin-top:20px"><summary>Plans terminés (${done.length})</summary>${done.map(planCard).join('')}</details>`;
+  if(act.length)h+=rappelsHTML();
+  return h}
+/* dialogue de création */
+const dlgPl=$('#dlgPl'),fmPl=$('#fmPl');
+function plForm(){const v=id=>$('#pl-'+id).value;return cleanPlanDef({nom:v('nom'),capital:v('cap'),devise:v('dev'),gain:v('gain'),perte:v('perte'),retrait:v('ret'),freq:v('freq'),jours:v('jours'),objectif:v('obj'),semaine:PL.semaine,debut:v('debut')})}
+function plPreview(){const p=plForm();chips('#cg-plmode',[['solo','Seul'],['groupe','À plusieurs']],k=>PL.mode===k,'plmode');chips('#cg-plsem',[['1','Du lundi au vendredi'],['0','Tous les jours']],k=>PL.semaine===(k==='1'),'plsem');
+  const cands=candidats();$('#pl-who').hidden=PL.mode!=='groupe';
+  if(PL.mode==='groupe'){for(const u of[...PL.sel])if(!cands.includes(u))PL.sel.delete(u);$('#pl-who').innerHTML=cands.length?`<div class="fl"><span class="fl-l">Avec qui ? <span class="hint">${plural(PL.sel.size,'personne')}</span></span><div class="cg">${cands.map(u=>`<button type="button" data-plpick="${esc(u)}" aria-pressed="${PL.sel.has(u)}">${esc(nameOfUid(u))}</button>`).join('')}</div></div><p class="hint">Chacun suit les mêmes pourcentages avec son propre capital, et voit l’avancée des autres.</p>`:`<p class="hint">${WEB?'Personne à inviter pour l’instant : vos amis doivent d’abord créer leur compte.':'Personne à inviter pour l’instant.'}</p>`}
+  if(!p){$('#pl-prev').innerHTML='';return}const rows=planRows(p),last=rows[rows.length-1],oj=p.objectif?rows.find(x=>x.fin>=p.objectif):null,rm=realisme(p);
+  $('#pl-prev').innerHTML=`<div class="plp"><div><span>Capital à la fin</span><b>${esc(pMoney(last.fin,p.devise))}</b></div><div><span>Retraits cumulés</span><b>${esc(pMoney(last.cum,p.devise))}</b></div><div><span>Jour 1</span><b><span class="g-tx">${esc(pMoney(rows[0].gain,p.devise,true))}</span> / <span class="l-tx">${esc(pMoney(-rows[0].perte,p.devise,true))}</span></b></div>${p.objectif?`<div><span>Objectif ${esc(pMoney(p.objectif,p.devise))}</span><b>${oj?`jour ${oj.j}`:'non atteint'}</b></div>`:''}</div>${rm.length?`<div class="pwarn">${rm.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''}`}
+function openPlanForm(id){const p=id?S.plans.find(x=>x.id===id):null;PL.edit=p?p.id:'';PL.mode='solo';PL.sel=new Set();PL.semaine=p?p.semaine:true;const c=cpt();
+  const set=(k,v)=>{$('#pl-'+k).value=v==null?'':String(v)};set('nom',p?p.nom:'');set('cap',p?p.capital:(c.capital>0?balance(c)||c.capital:300));
+  $('#pl-dev').replaceChildren(...DEVISES.map(d=>new Option(d,d)));set('dev',p?p.devise:(c.devise||'EUR'));set('gain',p?p.gain:2);set('perte',p?p.perte:1);set('ret',p?p.retrait:15);set('freq',p?p.freq:7);set('jours',p?p.jours:20);set('obj',p?p.objectif:'');set('debut',p?p.debut:iso(new Date()));
+  $('#dplT').textContent=p?'Modifier le plan':'Nouveau plan de trading';$('#pl-modeBox').hidden=!!p||S.mode!=='db';$('#errPl').textContent='';$('#pl-save').textContent=p?'Enregistrer':'Créer le plan';plPreview();
+  if(dlgPl.showModal)dlgPl.showModal();else dlgPl.setAttribute('open','')}
+fmPl.addEventListener('input',plPreview);
+fmPl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.plmode){PL.mode=b.dataset.plmode;plPreview()}else if(b.dataset.plsem){PL.semaine=b.dataset.plsem==='1';plPreview()}else if(b.dataset.plpick){const u=b.dataset.plpick;if(PL.sel.has(u))PL.sel.delete(u);else if(PL.sel.size<20)PL.sel.add(u);plPreview()}});
+fmPl.addEventListener('submit',async e=>{e.preventDefault();const err=$('#errPl'),d=plForm();
+  const nb=k=>num($('#pl-'+k).value);if(!(nb('cap')>0)){err.textContent='Indiquez votre capital de départ.';return}if(!(nb('gain')>0)){err.textContent='Indiquez votre objectif de gain par jour, en %.';return}if(!(nb('jours')>=1)){err.textContent='Indiquez la durée du plan, en jours.';return}
+  if(PL.mode==='groupe'&&!PL.sel.size){err.textContent='Invitez au moins une personne, ou choisissez « Seul ».';return}
+  const old=PL.edit?S.plans.find(x=>x.id===PL.edit):null,id=old?old.id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const p={...d,id,hist:old?old.hist:{},actif:true,groupe:old?old.groupe:(PL.mode==='groupe'?UIDV:''),cree:old?old.cree:Date.now()};
+  if(!old&&PL.mode==='groupe'){const ps=[...PL.sel],ef=estFin(p,pState(p));const g={type:'plan',id,titre:d.nom,participants:ps,adversaire:ps[0],debut:d.debut,fin:ef?iso(ef):d.debut,cree:Date.now(),annule:false,plan:{capital:d.capital,devise:d.devise,gain:d.gain,perte:d.perte,retrait:d.retrait,freq:d.freq,jours:d.jours,objectif:d.objectif,semaine:d.semaine}};
+    writeMy(cur=>{cur.plans=(cur.plans||[]).concat([g]);cur.part[id]={statut:'accepte',compte:null,score:null,prog:{jour:0,ok:0,ko:0,serie:0,maj:new Date().toISOString()}}})}
+  closeDlg(dlgPl);await savePlan(p);toast(old?'Plan mis à jour.':PL.mode==='groupe'?`Plan créé et envoyé à ${plural(PL.sel.size,'personne')}.`:'Plan créé. À vous de jouer !');openPlan(id)});
+function openPlan(id){S.dtab='plans';pref.set('dtab','plans');go('plan-'+id)}
+async function answerDay(id,v){const p=S.plans.find(x=>x.id===id);if(!p)return;const today=iso(new Date()),h={...p.hist};if(v==null)delete h[today];else h[today]=v;const np={...p,hist:h};await savePlan(np);
+  const st=pState(np),nx=planRows(np)[st.ok];
+  if(v===1)toast(st.fini?'Dernier jour validé : plan terminé, bravo !':`Bravo, jour ${st.ok} validé !${nx?` Prochain objectif : ${pMoney(nx.gain,np.devise,true)}.`:''}`);else if(v===0)toast(`Pas grave. Demain, vous refaites le jour ${st.jour}.`)}
+/* rappels (version web) */
+const PU={etat:'',heure:+(pref.get('rappelH')||18),abo:null,busy:false,msg:'',checked:false};
+const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,j)=>setTimeout(()=>j(new Error('sw')),8000))]);
+async function checkPush(){if(PU.checked||!WEB||!PLAT||!PLAT.push)return;PU.checked=true;try{if(!('serviceWorker' in navigator)||!('PushManager' in window)){PU.etat='nosupport';return}const reg=await swReady(),s=await reg.pushManager.getSubscription();if(s&&Notification.permission==='granted'){const m=await PLAT.push.mien(s.endpoint).catch(()=>null);if(m){PU.abo=m;PU.heure=m.heure;PU.etat='on'}else PU.etat='off'}else PU.etat=Notification.permission==='denied'?'denied':'off'}catch(e){PU.etat='off'}finally{if(S.view==='defis')render()}}
+function rappelsHTML(){if(!WEB||!PLAT||!PLAT.push)return'';checkPush();
+  const hs=Array.from({length:17},(_,i)=>i+6).map(h=>`<option value="${h}"${h===PU.heure?' selected':''}>${h} h</option>`).join('');
+  let body='';
+  if(PU.etat==='nosupport'||(isIOS&&!standalone))body=isIOS&&!standalone?'<p>Sur iPhone, les notifications ne marchent que dans l’appli installée : dans Safari, touchez Partager puis « Sur l’écran d’accueil », ouvrez l’appli depuis son icône et revenez ici.</p>':'<p class="hint">Ce navigateur ne permet pas les notifications.</p>';
+  else if(PU.etat==='denied')body='<p>Les notifications sont bloquées pour l’appli. Autorisez-les dans les réglages du téléphone (Notifications), puis revenez ici.</p>';
+  else if(PU.etat==='on')body=`<p>Rappel activé chaque jour à <b>${PU.heure} h</b> sur cet appareil, si un plan attend votre validation.</p><div class="actions"><label class="inl">Heure <select data-rp-h>${hs}</select></label><button type="button" class="btn ghost sm" data-rp-test>Envoyer un test</button><button type="button" class="btn ghost sm" data-rp-off>Désactiver</button></div>`;
+  else body=`<p>Recevez une notification chaque jour pour penser à valider votre plan.</p><div class="actions"><label class="inl">Heure <select data-rp-h>${hs}</select></label><button type="button" class="btn sm" data-rp-on${PU.busy?' disabled':''}>Activer les rappels</button></div>`;
+  return`<section class="rappels"><h3>Rappel chaque jour</h3>${body}<p class="hint" aria-live="polite">${esc(PU.msg)}</p></section>`}
+const b64uToU8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');const r=atob(s+'==='.slice((s.length+3)%4));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushOn(){PU.busy=true;PU.msg='Activation…';render();
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){PU.etat=perm==='denied'?'denied':'off';PU.msg='Notifications refusées.';return}
+    const cle=await PLAT.push.cle();if(!cle){PU.msg='Les rappels ne sont pas encore prêts : l’administratrice doit installer l’envoi des notifications (voir Réglages).';return}
+    const reg=await swReady();let s=await reg.pushManager.getSubscription();if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(cle)});
+    const j=s.toJSON(),tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Zurich';await PLAT.push.enregistrer(j,PU.heure,tz);PU.abo={endpoint:j.endpoint,heure:PU.heure,tz};PU.etat='on';PU.msg='Rappels activés.'}
+  catch(e){PU.msg=e&&e.code==='not_installed'?'Les rappels arrivent après la mise à jour de la base (script v3 dans Supabase).':'Activation impossible pour le moment.'}finally{PU.busy=false;render()}}
+async function pushOff(){try{const reg=await swReady(),s=await reg.pushManager.getSubscription();if(s){await PLAT.push.retirer(s.endpoint).catch(()=>{});await s.unsubscribe()}PU.etat='off';PU.abo=null;PU.msg='Rappels désactivés.'}catch(e){PU.msg='Impossible pour le moment.'}render()}
+async function pushHour(h){PU.heure=h;pref.set('rappelH',String(h));if(PU.etat!=='on'){render();return}try{const reg=await swReady(),s=await reg.pushManager.getSubscription();if(s){await PLAT.push.enregistrer(s.toJSON(),h,Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Zurich');PU.msg=`Rappel à ${h} h.`}}catch(e){PU.msg='Impossible pour le moment.'}render()}
+async function pushTest(){PU.msg='Envoi du test…';render();try{const r=await PLAT.push.test();PU.msg=r&&r.envoyes?'Test envoyé : la notification arrive dans quelques secondes.':'Aucun appareil n’a reçu le test.'}catch(e){PU.msg=e&&e.code==='no_function'?'L’envoi des notifications n’est pas encore installé dans Supabase.':'Le test n’a pas pu partir.'}render()}
+
 /* ---------- discussions des défis et commentaires (version web) ---------- */
 const dlgC=$('#dlgC'),CH={kind:'',id:'',items:[],timer:0,busy:false};
 const ago=s=>{const t=new Date(s).getTime();if(!t)return'';const m=Math.round((Date.now()-t)/6e4);if(m<1)return'à l’instant';if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);if(h<24)return`il y a ${h} h`;const d=Math.round(h/24);if(d<7)return`il y a ${plural(d,'jour')}`;return fDY.format(new Date(t))};
@@ -1736,13 +1963,14 @@ function renderMt5(){
   <p class="hint">Le robot ne passe aucun ordre : il lit seulement vos trades fermés. Au premier lancement, il envoie les trades des 30 derniers jours. Sur Mac, utilisez MetaTrader 5 pour Mac. L’appli mobile MetaTrader ne peut pas faire tourner de robot.</p></details>`;
   box.innerHTML=h;
 }
-async function loadAdmin(){if(AD.busy)return;AD.busy=true;try{const[l,b]=await Promise.all([PLAT.admin.membres(),PLAT.admin.bannis()]);AD.list=l;AD.bannis=b;AD.err=''}catch(e){AD.err=apiMsg(e);AD.list=AD.list||[]}finally{AD.busy=false;AD.t=Date.now();if(S.view==='reglages')renderAdmin()}}
+async function loadAdmin(){if(AD.busy)return;AD.busy=true;try{const[l,b,r]=await Promise.all([PLAT.admin.membres(),PLAT.admin.bannis(),PLAT.admin.rappels?PLAT.admin.rappels().catch(()=>null):null]);AD.list=l;AD.bannis=b;AD.rap=r;AD.err=''}catch(e){AD.err=apiMsg(e);AD.list=AD.list||[]}finally{AD.busy=false;AD.t=Date.now();if(S.view==='reglages')renderAdmin()}}
 function renderAdmin(){
   const box=$('#adminBox');box.hidden=!S.admin;if(!S.admin)return;if(AD.list==null&&!AD.busy)loadAdmin();
   const L=AD.list||[],fd=v=>v?fDY.format(new Date(v)):'—';
   let h=`<div class="sec-h"><h3>Administration</h3><span>${AD.list?plural(L.length,'membre')+' inscrit'+(L.length>1?'s':''):''}</span></div><p>Vous êtes l’administratrice du site : vous voyez qui est inscrit et vous pouvez retirer un membre. Retirer efface son compte et toutes ses données.</p>
   <div class="actions"><button class="btn ghost sm" type="button" id="adm-load">Actualiser</button></div><p class="hint">${esc(AD.err)}</p>`;
   h+=AD.list==null?'<p class="muted">Chargement…</p>':`<div class="mlist">${L.map(m=>`<div class="mrow"><div class="mr-l"><b>${esc(m.pseudo||'(sans nom)')}</b>${m.admin?' <span class="tag">Admin</span>':''}${m.banni?' <span class="tag">Bloqué</span>':''}${m.visible?' <span class="tag">Comptes visibles</span>':''}<span class="hint">${esc(m.email||'')}</span><span class="hint">Inscrit le ${esc(fd(m.inscrit))} · dernière connexion ${esc(fd(m.derniere_connexion))} · ${plural(m.nb_trades||0,'trade')}</span></div>${m.id===UIDV||m.admin?'':`<div class="actions"><button class="btn ghost sm" type="button" data-adm-rm="${esc(m.id)}|0">Retirer</button><button class="btn danger sm" type="button" data-adm-rm="${esc(m.id)}|1">Retirer et bloquer</button></div>`}</div>`).join('')}</div>`;
+  const rp=AD.rap;h+=`<h3 style="margin-top:18px">Rappels des plans</h3><p class="hint" style="color:var(--ink)">${!rp?'Pas encore installés : collez le script v3 dans Supabase, puis créez la fonction « rappels ».':!rp.pret?'Script installé. La fonction « rappels » n’a pas encore tourné : vérifiez qu’elle est créée dans Edge Functions, avec « Verify JWT » désactivé.':`Prêts · ${plural(rp.appareils||0,'appareil')} abonné${(rp.appareils||0)>1?'s':''} · dernier passage ${rp.dernier_passage?esc(ago(rp.dernier_passage)):'pas encore'}${rp.dernier_passage?` (${plural(rp.derniers_envois||0,'rappel')} envoyé${(rp.derniers_envois||0)>1?'s':''})`:''}`}</p>`;
   if(AD.bannis.length)h+=`<h3 style="margin-top:18px">E-mails bloqués</h3>${AD.bannis.map(b=>`<div class="crow"><span class="hint" style="color:var(--ink)">${esc(b.email)}</span><button class="btn ghost sm" type="button" data-adm-unban="${esc(b.email)}">Débloquer</button></div>`).join('')}<p class="hint">Une adresse bloquée ne peut plus rien publier ni enregistrer. Pour revenir, la personne doit être débloquée puis recréer un compte.</p>`;
   box.innerHTML=h;
 }
@@ -1932,7 +2160,7 @@ function demoData(){
 
 /* ---------- navigation et démarrage ---------- */
 function go(v){if(location.hash.slice(1)===v){S.view=v;render();window.scrollTo(0,0)}else location.hash=v}
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('profil-')&&okUid(h.slice(7))){S.view='partage';S.profilView=h.slice(7)}else{S.profilView='';S.view=VIEWS.includes(h)?h:(S.visitor?'partage':'bilan')}render()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));PL.openId='';PL.all=false;if(h.startsWith('profil-')&&okUid(h.slice(7))){S.view='partage';S.profilView=h.slice(7)}else if(h.startsWith('plan-')&&okId(h.slice(5))){S.view='defis';S.dtab='plans';PL.openId=h.slice(5);S.profilView=''}else{S.profilView='';S.view=VIEWS.includes(h)?h:(S.visitor?'partage':'bilan')}render();if(PL.openId)window.scrollTo(0,0)}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});
 document.addEventListener('error',e=>{if(e.target&&e.target.tagName==='IMG')e.target.classList.add('broken')},true);
 document.addEventListener('click',async e=>{
@@ -1973,6 +2201,26 @@ document.addEventListener('click',async e=>{
   if(b=c('[data-cancel-defi]')){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer l’annulation';return}const id=b.dataset.cancelDefi;writeMy(cur=>{const x=cur.crees.find(y=>y.id===id);if(x)x.annule=true});toast('Défi annulé.');return}
   if(c('[data-copy-link]')){copyText(APP_URL,'Lien copié.');return}
   if(c('[data-lots]')){openLots(false);return}
+  if(b=c('[data-dtab]')){S.dtab=b.dataset.dtab;pref.set('dtab',S.dtab);if(PL.openId)go('defis');else render();return}
+  if(b=c('[data-pok]')){answerDay(b.dataset.pok,1);return}
+  if(b=c('[data-pko]')){answerDay(b.dataset.pko,0);return}
+  if(b=c('[data-pclear]')){answerDay(b.dataset.pclear,null);return}
+  if(b=c('[data-open-plan]')){openPlan(b.dataset.openPlan);return}
+  if(c('[data-plan-new]')){openPlanForm('');return}
+  if(c('[data-back-plans]')){S.dtab='plans';go('defis');return}
+  if(c('[data-plan-all]')){PL.all=!PL.all;render();return}
+  if(b=c('[data-plan-edit]')){openPlanForm(b.dataset.planEdit);return}
+  if(b=c('[data-plan-reset]')){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer : tout recommencer';return}const p=S.plans.find(x=>x.id===b.dataset.planReset);if(p){savePlan({...p,hist:{},actif:true,debut:iso(new Date())});toast('Plan remis à zéro.')}return}
+  if(b=c('[data-plan-del]')){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';return}const id=b.dataset.planDel,p=S.plans.find(x=>x.id===id);
+    if(p&&p.groupe&&S.mode==='db'){if(p.groupe===UIDV)writeMy(cur=>{(cur.plans||[]).forEach(g=>{if(g.id===id)g.annule=true})});else writeMy(cur=>{cur.part[id]={...(cur.part[id]||{}),statut:'refuse'}})}
+    await removePlan(id);S.dtab='plans';go('defis');toast('Plan supprimé.');return}
+  if(b=c('[data-plan-acc]')){const g=planInvites().find(x=>x.id===b.dataset.planAcc);if(!g)return;const capi=num(($$(`[data-inv-cap="${g.id}"]`)[0]||{}).value),dev=($$(`[data-inv-dev="${g.id}"]`)[0]||{}).value;
+    const p=cleanPlan({...g.plan,nom:g.titre,debut:g.debut,capital:capi>0?capi:g.plan.capital,devise:okDev(dev)||g.plan.devise,hist:{},actif:true,groupe:g.createur,cree:Date.now()},g.id);if(!p)return;
+    writeMy(cur=>{cur.part[g.id]={statut:'accepte',compte:null,score:null,prog:{jour:0,ok:0,ko:0,serie:0,maj:new Date().toISOString()}}});await savePlan(p);toast('Vous avez rejoint le plan.');openPlan(p.id);return}
+  if(b=c('[data-plan-ref]')){writeMy(cur=>{cur.part[b.dataset.planRef]={statut:'refuse',compte:null,score:null}});toast('Invitation refusée.');return}
+  if(c('[data-rp-on]')){pushOn();return}
+  if(c('[data-rp-off]')){pushOff();return}
+  if(c('[data-rp-test]')){pushTest();return}
   if(b=c('.pal[data-pal]')){setLook({pal:b.dataset.pal});return}
   if(b=c('[data-look-mode]')){setLook({mode:b.dataset.lookMode});return}
   if(b=c('[data-mt5-copy]')){copyText(b.dataset.mt5Copy,'Clé copiée : collez-la dans le robot MT5.');return}
@@ -1992,7 +2240,7 @@ document.addEventListener('click',async e=>{
   if(c('[data-more-posts]')){loadFeed(false);return}
   if(b=c('[data-defi-with]')){openDefi(b.dataset.defiWith);return}
   if(c('[data-edit-prof]')){openProfEdit();return}
-  if(b=c('[data-chat]')){const d=allDefis().find(x=>x.id===b.dataset.chat);if(d)openChat('chat',d.id,'Discussion · '+(d.titre||critLab(d.critere)),d.M.filter(m=>m.st!=='refuse').map(m=>nameOfUid(m.uid)).join(', '));return}
+  if(b=c('[data-chat]')){const d=allDefis().find(x=>x.id===b.dataset.chat)||groupPlans().find(x=>x.id===b.dataset.chat);if(d)openChat('chat',d.id,'Discussion · '+(d.titre||critLab(d.critere)),d.M.filter(m=>m.st!=='refuse').map(m=>nameOfUid(m.uid)).join(', '));return}
   if(c('#fab')){if(S.view==='journal')openNote();else openTrade();return}
 });
 document.addEventListener('change',e=>{
