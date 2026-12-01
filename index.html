@@ -208,6 +208,7 @@ dialog.viewer .btn{position:absolute;top:calc(12px + env(safe-area-inset-top));r
 /* lots */
 .toolbox{margin-top:24px;border-top:1px solid var(--ink)}.toolbox .crow{justify-content:space-between;padding:14px 0}
 .lrisk{display:grid;grid-template-columns:minmax(0,9em) 1fr;gap:10px;align-items:end}.lrisk .cg{flex-wrap:nowrap}
+.instline{margin:2px 0 0;font-size:14px;color:var(--ink2)}.instline .linkbtn{padding:2px 0;font-size:14px}
 .lres{background:var(--soft);border-radius:12px;padding:14px 16px;display:grid;gap:6px}.lres p{margin:0}.lres:empty{display:none}
 .lbig{font:700 34px/1.1 "Space Grotesk",Inter,sans-serif}.lrows{display:grid;border-top:1px solid var(--line);margin-top:6px}
 .lrow{display:grid;grid-template-columns:7.5em auto 1fr;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}.lrow .hint{text-align:right}
@@ -480,15 +481,21 @@ code{font:500 13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:va
       <label>Stop loss<input id="f-stop" inputmode="decimal" autocomplete="off"></label>
       <label>Objectif (take profit)<input id="f-tp" inputmode="decimal" autocomplete="off"></label>
       <label>Prix de sortie<input id="f-sortie" inputmode="decimal" autocomplete="off"></label>
-      <label>Quantité<input id="f-qte" inputmode="decimal" autocomplete="off"></label>
-      <label>Frais<input id="f-frais" inputmode="decimal" placeholder="0" autocomplete="off"></label>
-      <label>Lots <span class="hint">facultatif</span><input id="f-lots" inputmode="decimal" placeholder="ex. 0,10" autocomplete="off"></label>
-      <label>Somme risquée <span class="hint">facultatif</span><input id="f-risque" inputmode="decimal" placeholder="ex. 50" autocomplete="off"></label>
+      <label>Lots<input id="f-lots" inputmode="decimal" placeholder="ex. 0,10" autocomplete="off"></label>
+      <label><span>Frais <span class="hint">commission, swap</span></span><input id="f-frais" inputmode="decimal" placeholder="0" autocomplete="off"></label>
     </div>
+    <p class="instline" id="f-inst" aria-live="polite"></p>
+    <div class="fgrid" id="f-instbox" hidden>
+      <label><span>Taille d’un lot <span class="hint">unités</span></span><input id="f-cs" inputmode="decimal" autocomplete="off"></label>
+      <label>Devise de l’actif<select id="f-q"></select></label>
+      <label id="f-fxL"><span id="f-fxLab">Taux</span><input id="f-fx" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <label><span>Somme risquée <span class="hint">calculée avec le stop, modifiable</span></span><input id="f-risque" inputmode="decimal" autocomplete="off"></label>
     <div class="actions"><button type="button" class="btn ghost sm" id="f-lotcalc">Calculer mes lots</button><span class="hint">selon votre capital et votre stop</span></div>
     <label><span>Résultat <span class="hint" id="resHint"></span></span><input id="f-res" inputmode="decimal" placeholder="ex. 120 ou -45" autocomplete="off"></label>
+    <p class="instline" id="f-recalc" hidden></p>
     <p class="info" id="f-info"></p>
-    <p class="help">Avec les prix et la quantité, le résultat se calcule tout seul (frais déduits). Sinon, tapez directement votre gain (120) ou votre perte (-45). Avec un stop loss, l’outil calcule votre risque et votre résultat en R (1 R = la somme risquée). En forex ou avec des lots, notez plutôt la somme risquée : ce que vous perdez si le stop est touché.</p>
+    <p class="help">Avec les prix et les lots, le résultat se calcule tout seul dans la devise du compte, frais déduits, comme dans MetaTrader. Vous pouvez aussi taper directement votre gain (120) ou votre perte (-45). Avec un stop loss, l’outil calcule la somme risquée et votre résultat en R (1 R = la somme risquée).</p>
     <h3 class="fh">Discipline</h3>
     <label>Setup ou stratégie<input id="f-setup" list="dl-setups" placeholder="ex. Cassure, Rebond" autocomplete="off"></label>
     <div class="fl"><span class="fl-l">Comment vous sentiez-vous ?</span><div class="cg" id="cg-emo"></div></div>
@@ -702,7 +709,7 @@ function clean(o,id){
   if(!o||typeof o!=='object')return null;
   const r=num(o.resultat),d=okDate(o.date);if(r==null||!d)return null;
   const av=o.avis&&typeof o.avis==='object'&&typeof o.avis.texte==='string'?{texte:o.avis.texte.slice(0,8000),date:str(o.avis.date,40)}:null;
-  return{id:String(id||o.id||uid()).slice(0,60),compte:okId(o.compte)?o.compte:'',date:d,heure:typeof o.heure==='string'&&/^\d{2}:\d{2}$/.test(o.heure)?o.heure:'',actif:str(o.actif,60).trim()||'—',sens:o.sens==='short'?'short':'long',entree:num(o.entree),sortie:num(o.sortie),qte:num(o.qte),frais:num(o.frais),stop:num(o.stop),tp:num(o.tp),resultat:r,setup:str(o.setup,80),emotion:pick(EMO,o.emotion),plan:pick(PLAN,o.plan),erreurs:Array.isArray(o.erreurs)?[...new Set(o.erreurs.filter(x=>ERR.some(e=>e[0]===x)))]:[],images:Array.isArray(o.images)?o.images.filter(okImg).slice(0,6):[],note:str(o.note,2000),avis:av,cree:Number(o.cree)||0,lots:pos(o.lots),risque:pos(o.risque),source:o.source==='mt5'?'mt5':'',ticket:str(o.ticket,30),defisIn:Array.isArray(o.defisIn)?o.defisIn.filter(okId).slice(0,30):[],defisOut:Array.isArray(o.defisOut)?o.defisOut.filter(okId).slice(0,30):[]};
+  return{id:String(id||o.id||uid()).slice(0,60),compte:okId(o.compte)?o.compte:'',date:d,heure:typeof o.heure==='string'&&/^\d{2}:\d{2}$/.test(o.heure)?o.heure:'',actif:str(o.actif,60).trim()||'—',sens:o.sens==='short'?'short':'long',entree:num(o.entree),sortie:num(o.sortie),qte:num(o.qte),frais:num(o.frais),stop:num(o.stop),tp:num(o.tp),resultat:r,setup:str(o.setup,80),emotion:pick(EMO,o.emotion),plan:pick(PLAN,o.plan),erreurs:Array.isArray(o.erreurs)?[...new Set(o.erreurs.filter(x=>ERR.some(e=>e[0]===x)))]:[],images:Array.isArray(o.images)?o.images.filter(okImg).slice(0,6):[],note:str(o.note,2000),avis:av,cree:Number(o.cree)||0,lots:pos(o.lots),risque:pos(o.risque),contrat:pos(o.contrat),cotation:okDev(o.cotation)||'',taux:pos(o.taux),source:o.source==='mt5'?'mt5':'',ticket:str(o.ticket,30),defisIn:Array.isArray(o.defisIn)?o.defisIn.filter(okId).slice(0,30):[],defisOut:Array.isArray(o.defisOut)?o.defisOut.filter(okId).slice(0,30):[]};
 }
 function cleanNote(o,id){
   if(!o||typeof o!=='object')return null;const d=okDate(o.date);if(!d)return null;
@@ -1098,7 +1105,7 @@ function tradePrompt(t,c,img){
   img?'Les images jointes sont les captures d’écran du graphique de ce trade : appuie-toi dessus si elles sont lisibles.':'',
   'Trade :',`Compte ${c.type==='demo'?'démo':'réel'}, devise ${c.devise}${c.capital?`, capital ${c.capital}`:''}.`,
   `Date ${t.date}${t.heure?' '+t.heure:''}, actif ${t.actif}, ${t.sens==='short'?'vente (short)':'achat (long)'}.`,
-  `Entrée ${t.entree??'n/d'}, stop ${t.stop??'aucun'}, objectif ${t.tp??'n/d'}, sortie ${t.sortie??'n/d'}, quantité ${t.qte??'n/d'}, frais ${t.frais??0}.`,
+  `Entrée ${t.entree??'n/d'}, stop ${t.stop??'aucun'}, objectif ${t.tp??'n/d'}, sortie ${t.sortie??'n/d'}, lots ${t.lots??'n/d'}${t.qte!=null?`, quantité ${t.qte}`:''}, frais ${t.frais??0}.`,
   `Résultat ${t.resultat}${rOf(t)!=null?` (${n2(rOf(t))} R)`:''}${rrOf(t)!=null?`, ratio gain/risque prévu ${n2(rrOf(t))}`:''}${risk(t)!=null&&c.capital?`, risque ${n2(risk(t)/c.capital*100)} % du capital`:''}.`,
   `Setup : ${t.setup||'n/d'}. Émotion : ${lab(EMO,t.emotion)||'n/d'}. Plan suivi : ${lab(PLAN,t.plan)||'n/d'}. Erreurs notées : ${t.erreurs.map(e=>lab(ERR,e)).join(', ')||'aucune'}.`,
   `Note du trader : ${t.note||'aucune'}`].filter(Boolean).join('\n');
@@ -1640,8 +1647,36 @@ const dlgT=$('#dlgT'),fmT=$('#fmT'),errT=$('#errT'),delT=$('#delT');
 const F={t:null,imgs:[],added:[],removed:[],emo:'',plan:'',err:new Set(),saved:false,manual:false,arm:false,dIn:new Set(),dOut:new Set()};
 function chips(box,arr,isOn,attr){$(box).innerHTML=arr.map(([k,l])=>`<button type="button" data-${attr}="${k}" aria-pressed="${isOn(k)}">${esc(l)}</button>`).join('')}
 function renderChipsT(){chips('#cg-emo',EMO,k=>F.emo===k,'emo');chips('#cg-plan',PLAN,k=>F.plan===k,'plan');chips('#cg-err',ERR,k=>F.err.has(k),'err')}
-function calc(){const e=num($('#f-entree').value),s=num($('#f-sortie').value),q=num($('#f-qte').value),f=num($('#f-frais').value)||0;if(e==null||s==null||q==null)return null;return r2((fmT.elements.sens.value==='short'?e-s:s-e)*q-f)}
-function formTrade(){return{entree:num($('#f-entree').value),stop:num($('#f-stop').value),tp:num($('#f-tp').value),qte:num($('#f-qte').value),risque:pos($('#f-risque').value),resultat:num($('#f-res').value),sens:fmT.elements.sens.value}}
+/* lots -> résultat dans la devise du compte */
+const accDev=()=>{const c=comptes().find(x=>x.id===$('#f-compte').value)||cpt();return c.devise==='USDT'?'USD':c.devise};
+const symKey=a=>String(a||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,20);
+function instGuess(actif){const k=symKey(actif),o=k?pref.get('inst:'+k):'';let saved=null;try{saved=o?JSON.parse(o):null}catch(e){}
+  const g=guessLT(actif),cs=saved&&saved.cs>0?saved.cs:g?(LT.find(x=>x[0]===g[0])||LT[0])[2]:1,q=saved&&okDev(saved.q)?saved.q:g&&g[1]?g[1]:accDev();return{cs,q,known:!!(g||saved)}}
+function fxDate(){const d=okDate($('#f-date').value)||iso(new Date());return d>=iso(new Date())?'latest':d}
+function fxFetch(){
+  const I=F.inst,dev=accDev();if(!I||I.q===dev||I.fxSrc==='manuel')return;const dt=fxDate(),k=dt+'|'+I.q+'|'+dev;
+  if(LF.fx[k]){I.fx=LF.fx[k];I.fxSrc='bce';I.fxDate=LF.fxD[k];return}
+  const memo=num(pref.get('fx:'+I.q+'-'+dev)),useMemo=()=>{if(memo>0){I.fx=memo;I.fxSrc='memo'}};
+  I.fx=null;I.fxSrc='';if(!WEB||!C3.includes(I.q)||!C3.includes(dev)){useMemo();return}I.fxSrc='attente';
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),6000);
+  fetch(`https://api.frankfurter.dev/v1/${dt}?from=${I.q}&to=${dev}`,{signal:ac.signal}).then(r=>r.ok?r.json():null).then(j=>{const v=j&&j.rates&&num(j.rates[dev]);if(v>0){LF.fx[k]=v;LF.fxD[k]=okDate(j.date)||'';const J=F.inst;if(J&&J.q===I.q&&accDev()===dev&&fxDate()===dt&&J.fxSrc!=='manuel'){J.fx=v;J.fxSrc='bce';J.fxDate=LF.fxD[k];auto()}}else if(F.inst&&F.inst.fxSrc==='attente'){F.inst.fxSrc='';useMemo();auto()}})
+   .catch(()=>{if(F.inst&&F.inst.fxSrc==='attente'){F.inst.fxSrc='';useMemo();auto()}}).finally(()=>clearTimeout(tm));
+}
+function setInst(fromTrade){const t=F.t,g=instGuess($('#f-actif').value);
+  F.inst=fromTrade&&t&&t.contrat?{cs:t.contrat,q:t.cotation||g.q,fx:t.taux||null,fxSrc:t.taux?'enregistre':'',known:true}:{cs:g.cs,q:g.q,fx:null,fxSrc:'',known:g.known};
+  if(F.inst.q===accDev())F.inst.fx=1;if(!(F.inst.fx>0))fxFetch()}
+function instLine(){
+  const I=F.inst,dev=accDev(),box=$('#f-instbox'),fF=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:6}),sym=symKey($('#f-actif').value);if(!I||!sym){$('#f-inst').textContent='';box.hidden=true;return}
+  const need=I.q!==dev;let t=`${sym||'Actif'} : 1 lot = ${fF.format(I.cs)} ${I.q==='JPY'||I.cs!==1?'unités':'unité'}`+` · résultat en ${I.q}`;
+  if(need)t+=I.fx?`, converti en ${dev} (1 ${I.q} = ${fF.format(I.fx)} ${dev}${I.fxSrc==='bce'?`, taux BCE${I.fxDate?' du '+fD.format(pd(I.fxDate)):''}`:I.fxSrc==='manuel'?', taux saisi':I.fxSrc==='memo'?', dernier taux saisi':''})`:I.fxSrc==='attente'?' · recherche du taux…':` · indiquez le taux ${I.q} → ${dev} (Modifier)`;
+  if(need&&!(I.fx>0)&&I.fxSrc!=='attente'&&!ro()&&box.hidden&&!F.boxAuto){box.hidden=false;F.boxAuto=true}
+  $('#f-inst').innerHTML=`${esc(t)}${ro()?'':` <button type="button" class="linkbtn" id="f-instedit" aria-expanded="${!box.hidden}">${box.hidden?'Modifier':'Fermer'}</button>`}`;
+  if(!box.hidden){$('#f-cs').value=String(I.cs);const qs=[...new Set([...QDEV,...C3.slice(0,12),dev,I.q])].filter(okDev);if($('#f-q').options.length!==qs.length)$('#f-q').replaceChildren(...qs.map(q=>new Option(q,q)));$('#f-q').value=I.q;$('#f-fxL').hidden=!need;$('#f-fxLab').textContent=`1 ${I.q} = ? ${dev}`;if(document.activeElement!==$('#f-fx'))$('#f-fx').value=I.fx&&need?String(I.fx):''}
+}
+function calcRaw(e,s,lots,sens){const I=F.inst;if(e==null||s==null||lots==null||!I||!(I.fx>0))return null;return(sens==='short'?e-s:s-e)*lots*I.cs*I.fx}
+function autoRisk(){const e=num($('#f-entree').value),st=num($('#f-stop').value),l=num($('#f-lots').value),I=F.inst;if(e==null||st==null||l==null||e===st||!I||!(I.fx>0))return null;return r2(Math.abs(e-st)*Math.abs(l)*I.cs*I.fx)}
+function calc(){const e=num($('#f-entree').value),s=num($('#f-sortie').value),l=num($('#f-lots').value),f=num($('#f-frais').value)||0,v=calcRaw(e,s,l,fmT.elements.sens.value);return v==null?null:r2(v-f)}
+function formTrade(){const ar=autoRisk();return{entree:num($('#f-entree').value),stop:num($('#f-stop').value),tp:num($('#f-tp').value),qte:null,risque:pos($('#f-risque').value)||ar,resultat:num($('#f-res').value),sens:fmT.elements.sens.value}}
 function myActiveDefis(){if(S.mode!=='db'||S.demo||S.viewing||S.visitor)return[];const gel=iso(new Date(Date.now()-3*864e5));return allDefis().filter(d=>d.me&&d.me.st==='accepte'&&d.me.p&&d.me.p.compte&&['attente','avenir','encours','fini'].includes(d.status)&&d.fin>=gel)}
 $('#dv').addEventListener('change',e=>{if(e.target.matches('[data-rp-h]'))pushHour(+e.target.value)});
 $('#dv').addEventListener('focusout',()=>setTimeout(()=>{if(dvDirty&&!$('#dv').contains(document.activeElement)&&S.view==='defis')render()},0));
@@ -1658,8 +1693,10 @@ function infoLine(){
   if(k&&t.resultat!=null)out.push(`Résultat : ${fR(t.resultat/k)}`);
   $('#f-info').textContent=out.join(' · ');
 }
-function hintRes(){$('#resHint').textContent=F.manual?'· saisi à la main':calc()!=null?'· calculé tout seul':''}
-function auto(){if(!F.manual){const c=calc();$('#f-res').value=c==null?'':String(c)}hintRes();infoLine()}
+function hintRes(){const c=calc(),r=num($('#f-res').value);$('#resHint').textContent=F.manual?'· saisi à la main':c!=null?'· calculé tout seul':'';
+  const show=F.manual&&!ro()&&c!=null&&r!=null&&Math.abs(c-r)>.005,bx=$('#f-recalc');bx.hidden=!show;
+  if(show)bx.innerHTML=`Avec les lots et le taux de change, le résultat serait ${esc(money(c,true,false,(comptes().find(x=>x.id===$('#f-compte').value)||cpt()).devise))}. <button type="button" class="linkbtn" id="f-recalcBtn">Utiliser ce résultat</button>`}
+function auto(){if(!F.manual){const c=calc();$('#f-res').value=c==null?'':String(c)}const ar=autoRisk();$('#f-risque').placeholder=ar?'auto : '+f2.format(ar):'ex. 50';instLine();hintRes();infoLine()}
 function renderThumbs(){
   $('#f-thumbs').replaceChildren(...F.imgs.map(id=>{const d=document.createElement('div');d.className='thumb';const im=document.createElement('img');im.src=blobUrl(id);im.alt='Capture du trade';im.dataset.view=id;d.append(im);if(!ro()){const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label','Retirer cette capture');b.dataset.rm=id;d.append(b)}return d}));
   $('#f-up').hidden=ro()||!ASSETS;$('#f-imgmsg').textContent=ro()?'':!ASSETS?(inClaude?'':'Les captures d’écran fonctionnent quand l’appli est ouverte dans Claude.'):'';
@@ -1670,8 +1707,11 @@ function openTrade(id,date){
   $('#dtT').textContent=r?'Détail du trade':t?'Modifier le trade':'Nouveau trade';
   $('#f-compte').replaceChildren(...comptes().map(c=>new Option(c.nom+(c.type==='demo'?' (démo)':''),c.id)));$('#f-compte').value=t?(t.compte||'reel'):cpt().id;
   $('#f-date').value=t?t.date:(date||iso(new Date()));$('#f-heure').value=t?t.heure:'';$('#f-actif').value=t?t.actif:'';fmT.elements.sens.value=t?t.sens:'long';
-  for(const k of['entree','stop','tp','sortie','qte','frais','lots','risque'])$('#f-'+k).value=t&&t[k]!=null?String(t[k]):'';F.dIn=new Set(t?t.defisIn:[]);F.dOut=new Set(t?t.defisOut:[]);
+  for(const k of['entree','stop','tp','sortie','frais','lots','risque'])$('#f-'+k).value=t&&t[k]!=null?String(t[k]):'';F.dIn=new Set(t?t.defisIn:[]);F.dOut=new Set(t?t.defisOut:[]);
   $('#f-res').value=t?String(t.resultat):'';$('#f-setup').value=t?t.setup:'';$('#f-note').value=t?t.note:'';
+  $('#f-instbox').hidden=true;F.boxAuto=false;setInst(true);
+  if(t&&!t.lots&&t.qte!=null&&F.inst.cs>0)$('#f-lots').value=String(Math.round(t.qte/F.inst.cs*1e6)/1e6);
+  const ar=autoRisk();if(t&&t.risque&&ar&&Math.abs(ar-t.risque)<.011)$('#f-risque').value='';$('#f-risque').placeholder=ar?'auto : '+f2.format(ar):'ex. 50';instLine();
   const c=calc();F.manual=!!t&&(c==null||Math.abs(c-t.resultat)>.005);hintRes();infoLine();renderChipsT();renderThumbs();renderDefisT();$('#f-lotcalc').hidden=r;
   $('#fsT').disabled=r;$('#saveT').hidden=r;$('#cancelT').textContent=r?'Fermer':'Annuler';delT.hidden=r||!t;delT.textContent='Supprimer';errT.textContent='';
   const showAsk=!WEB&&!!t&&!r&&!!SAMPLE;$('#f-claude').hidden=WEB?!(t&&!r):!(showAsk||(t&&t.avis));$('#f-ask').hidden=!showAsk;$('#f-copy').hidden=!(WEB&&t&&!r);$('#f-open').hidden=!(WEB&&t&&!r);$('#f-askmsg').textContent=t&&t.avis?'Avis du '+fDT(t.avis.date):'';
@@ -1684,13 +1724,18 @@ function readTrade(){
   if(!okDate(date))return 'Indiquez la date du trade.';
   if(!actif)return 'Indiquez l’actif (par exemple BTC ou EUR/USD).';
   const v={};
-  for(const[k,l]of[['entree','Le prix d’entrée'],['stop','Le stop loss'],['tp','L’objectif'],['sortie','Le prix de sortie'],['qte','La quantité'],['frais','Les frais'],['lots','Le nombre de lots'],['risque','La somme risquée'],['res','Le résultat']]){const raw=$('#f-'+k).value.trim();v[k]=num(raw);if(raw&&v[k]==null)return l+' n’est pas un nombre.'}
-  const res=v.res!=null?v.res:calc();if(res==null)return 'Indiquez le résultat, ou bien les prix d’entrée et de sortie avec la quantité.';
+  for(const[k,l]of[['entree','Le prix d’entrée'],['stop','Le stop loss'],['tp','L’objectif'],['sortie','Le prix de sortie'],['frais','Les frais'],['lots','Le nombre de lots'],['risque','La somme risquée'],['res','Le résultat']]){const raw=$('#f-'+k).value.trim();v[k]=num(raw);if(raw&&v[k]==null)return l+' n’est pas un nombre.'}
+  const res=v.res!=null?v.res:calc();if(res==null)return F.inst&&F.inst.q!==accDev()&&!(F.inst.fx>0)&&v.lots!=null?`Indiquez le taux de change ${F.inst.q} → ${accDev()} (bouton Modifier), ou tapez le résultat.`:'Indiquez le résultat, ou bien les prix d’entrée et de sortie avec les lots.';const ar=autoRisk(),I=F.inst||{};
   const t=F.t;
-  return{id:t?t.id:uid(),compte:okId($('#f-compte').value)?$('#f-compte').value:cpt().id,date,heure:/^\d{2}:\d{2}$/.test($('#f-heure').value)?$('#f-heure').value:'',actif:actif.slice(0,60),sens:fmT.elements.sens.value==='short'?'short':'long',entree:v.entree,sortie:v.sortie,qte:v.qte,frais:v.frais,stop:v.stop,tp:v.tp,resultat:r2(res),setup:$('#f-setup').value.trim().slice(0,80),emotion:F.emo,plan:F.plan,erreurs:[...F.err],images:F.imgs.slice(),note:$('#f-note').value.trim().slice(0,2000),avis:t?t.avis:null,cree:t?t.cree:Date.now(),lots:v.lots>0?v.lots:null,risque:v.risque>0?r2(v.risque):null,source:t?t.source:'',ticket:t?t.ticket:'',defisIn:[...F.dIn].slice(0,30),defisOut:[...F.dOut].slice(0,30)};
+  return{id:t?t.id:uid(),compte:okId($('#f-compte').value)?$('#f-compte').value:cpt().id,date,heure:/^\d{2}:\d{2}$/.test($('#f-heure').value)?$('#f-heure').value:'',actif:actif.slice(0,60),sens:fmT.elements.sens.value==='short'?'short':'long',entree:v.entree,sortie:v.sortie,qte:v.lots!=null?null:(t?t.qte:null),frais:v.frais,stop:v.stop,tp:v.tp,resultat:r2(res),setup:$('#f-setup').value.trim().slice(0,80),emotion:F.emo,plan:F.plan,erreurs:[...F.err],images:F.imgs.slice(),note:$('#f-note').value.trim().slice(0,2000),avis:t?t.avis:null,cree:t?t.cree:Date.now(),lots:v.lots>0?v.lots:null,risque:v.risque>0?r2(v.risque):ar||(t&&v.lots==null?t.risque:null),contrat:v.lots>0&&I.cs>0?I.cs:null,cotation:v.lots>0?I.q||'':'',taux:v.lots>0&&I.fx>0?I.fx:null,source:t?t.source:'',ticket:t?t.ticket:'',defisIn:[...F.dIn].slice(0,30),defisOut:[...F.dOut].slice(0,30)};
 }
-['f-entree','f-sortie','f-qte','f-frais'].forEach(id=>$('#'+id).addEventListener('input',auto));
-['f-stop','f-tp','f-compte','f-risque'].forEach(id=>$('#'+id).addEventListener('input',infoLine));
+['f-entree','f-sortie','f-lots','f-frais','f-stop'].forEach(id=>$('#'+id).addEventListener('input',auto));
+['f-tp','f-risque'].forEach(id=>$('#'+id).addEventListener('input',infoLine));
+let instT=0;$('#f-actif').addEventListener('input',()=>{clearTimeout(instT);instT=setTimeout(()=>{setInst(false);auto()},350)});
+['f-date','f-compte'].forEach(id=>$('#'+id).addEventListener('change',()=>{if(F.inst){if(F.inst.fxSrc!=='manuel'){F.inst.fx=F.inst.q===accDev()?1:null;F.inst.fxSrc=''}fxFetch()}auto()}));
+$('#f-cs').addEventListener('input',()=>{const v=num($('#f-cs').value);if(v>0&&F.inst){F.inst.cs=v;const k=symKey($('#f-actif').value);if(k)pref.set('inst:'+k,JSON.stringify({cs:v,q:F.inst.q}));const sv=$('#f-res').value;auto()}});
+$('#f-q').addEventListener('change',()=>{if(!F.inst)return;F.inst.q=$('#f-q').value;F.inst.fx=F.inst.q===accDev()?1:null;F.inst.fxSrc='';const k=symKey($('#f-actif').value);if(k)pref.set('inst:'+k,JSON.stringify({cs:F.inst.cs,q:F.inst.q}));fxFetch();auto()});
+$('#f-fx').addEventListener('input',()=>{const v=num($('#f-fx').value);if(F.inst){F.inst.fx=v>0?v:null;F.inst.fxSrc=v>0?'manuel':'';if(v>0)pref.set('fx:'+F.inst.q+'-'+accDev(),String(v))}auto()});
 ['f-date','f-compte'].forEach(id=>$('#'+id).addEventListener('change',renderDefisT));
 fmT.addEventListener('change',e=>{if(e.target.name==='sens')auto()});
 $('#f-res').addEventListener('input',()=>{F.manual=$('#f-res').value.trim()!=='';if(!F.manual)auto();hintRes();infoLine()});
@@ -1700,6 +1745,8 @@ fmT.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||ro())
   else if(b.dataset.err!==undefined){const k=b.dataset.err;if(F.err.has(k))F.err.delete(k);else F.err.add(k);renderChipsT()}
   else if(b.dataset.tdefi){const d=myActiveDefis().find(x=>x.id===b.dataset.tdefi);if(d){const own=d.me.p.compte.id===$('#f-compte').value,set=own?F.dOut:F.dIn;if(set.has(d.id))set.delete(d.id);else set.add(d.id);renderDefisT()}}
   else if(b.id==='f-lotcalc')openLots(true);
+  else if(b.id==='f-recalcBtn'){F.manual=false;auto()}
+  else if(b.id==='f-instedit'){$('#f-instbox').hidden=!$('#f-instbox').hidden;instLine()}
   else if(b.dataset.rm){const id=b.dataset.rm;F.imgs=F.imgs.filter(x=>x!==id);if(F.added.includes(id)){F.added=F.added.filter(x=>x!==id);if(ASSETS)ASSETS.delete(id).catch(()=>{})}else F.removed.push(id);renderThumbs()}
 });
 fmT.addEventListener('submit',async e=>{
@@ -1967,7 +2014,7 @@ async function checkAdmin(){if(!WEB||!PLAT||!PLAT.admin)return;try{S.admin=await
 /* ---------- calculateur de lots ---------- */
 const LT=[['forex','Forex',100000],['or','Or',100],['argent','Argent',5000],['indice','Indice',1],['crypto','Crypto',1],['action','Action',1],['autre','Autre',1]];
 const QDEV=['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD'],C3=['USD','EUR','GBP','JPY','CHF','CAD','AUD','NZD','SEK','NOK','DKK','PLN','HUF','CZK','TRY','ZAR','MXN','SGD','HKD','CNH'];
-const dlgL=$('#dlgL'),LF={type:'forex',fromT:false,fx:{},res:null};
+const dlgL=$('#dlgL'),LF={type:'forex',fromT:false,fx:{},fxD:{},res:null};
 function guessLT(a){const x=String(a||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(!x)return null;
   if(/XAU|GOLD/.test(x)||x==='OR')return['or','USD'];if(/XAG|SILVER/.test(x))return['argent','USD'];
   if(/BTC|ETH|SOL|XRP|DOGE|ADA|LTC|BNB/.test(x))return['crypto','USD'];
@@ -2018,7 +2065,7 @@ $('#fmL').addEventListener('change',e=>{if(e.target.id==='l-compte'){lFillCompte
 $('#fmL').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.lt){LF.type=b.dataset.lt;pref.set('lt',LF.type);$('#l-cs').value=String((LT.find(x=>x[0]===LF.type)||LT[0])[2]);if(['or','argent','crypto','indice'].includes(LF.type)&&$('#l-q').value!=='USD'&&[...$('#l-q').options].some(o=>o.value==='USD')){$('#l-q').value='USD';lFx()}renderLT();lcalc()}
   else if(b.dataset.lr){$('#l-rp').value=b.dataset.lr;lcalc()}
-  else if(b.id==='l-use'&&LF.res){$('#f-lots').value=String(LF.res.lots);$('#f-risque').value=String(LF.res.risque);if(!$('#f-entree').value)$('#f-entree').value=$('#l-e').value;if(!$('#f-stop').value)$('#f-stop').value=$('#l-s').value;infoLine();closeDlg(dlgL);toast('Lots et somme risquée ajoutés au trade.')}});
+  else if(b.id==='l-use'&&LF.res){$('#f-lots').value=String(LF.res.lots);$('#f-risque').value='';if(!$('#f-entree').value)$('#f-entree').value=$('#l-e').value;if(!$('#f-stop').value)$('#f-stop').value=$('#l-s').value;infoLine();closeDlg(dlgL);auto();toast('Lots ajoutés au trade.')}});
 
 /* ---------- formulaire de note ---------- */
 const dlgN=$('#dlgN'),fmN=$('#fmN'),errN=$('#errN'),delN=$('#delN');const NF={n:null,hum:'',arm:false};
